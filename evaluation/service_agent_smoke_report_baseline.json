@@ -1,0 +1,921 @@
+[
+  {
+    "case": {
+      "id": "A001",
+      "query": "What is the foreign currency markup?",
+      "customer_id": null,
+      "expected_status": "answered",
+      "expected_tools": [],
+      "allow_service_request": false
+    },
+    "passed": true,
+    "response": {
+      "query": "What is the foreign currency markup?",
+      "status": "answered",
+      "answer": "The foreign currency markup is 3.5%. [E1]",
+      "claims": [
+        {
+          "text": "The foreign currency markup is 3.5%.",
+          "citations": [
+            {
+              "evidence_id": "E1",
+              "evidence_type": "policy",
+              "chunk_id": "74125a2ccaf59f19",
+              "document_id": "POL-FEE-007",
+              "source": "POL-FEE-007_fees_and_charges.md",
+              "section": "Fees and Charges Schedule",
+              "title": "Fees and Charges Schedule"
+            }
+          ]
+        }
+      ],
+      "refusal_reason": "",
+      "trace": {
+        "request_id": "e1a7c886-0391-4a6a-8311-fa1ca0f03fed",
+        "planner": {
+          "plan": {
+            "get_account_state": false,
+            "raise_service_request": false,
+            "category": null,
+            "summary": null
+          },
+          "model": "qwen2.5:7b-instruct",
+          "usage": {
+            "prompt_tokens": 517,
+            "completion_tokens": 25,
+            "total_tokens": 542
+          },
+          "timings": {
+            "request_latency_ms": 4428.816665997147,
+            "model_total_ms": 4412.857792,
+            "model_load_ms": 2370.759959,
+            "prompt_eval_ms": 1148.603,
+            "generation_ms": 878.817
+          }
+        },
+        "tool_calls": [],
+        "generation": {
+          "request_id": "68a0f307-58f0-43b4-b0b3-06946bfc7d39",
+          "retrieval": {
+            "semantic_candidates": 10,
+            "keyword_candidates": 10,
+            "returned_chunks": 5,
+            "timings": {
+              "embedding_ms": 239.98970800312236,
+              "semantic_search_ms": 2.2729999909643084,
+              "keyword_search_ms": 0.0950419926084578,
+              "fusion_ms": 0.037667006836272776,
+              "total_ms": 242.3988329974236
+            },
+            "retrieved_chunks": [
+              {
+                "chunk_id": "74125a2ccaf59f19",
+                "document_id": "POL-FEE-007",
+                "section": "Fees and Charges Schedule",
+                "rank": 1,
+                "score": 0.03278688524590164,
+                "retrieval_details": {
+                  "semantic": {
+                    "rank": 1,
+                    "score": 0.5862452983856201,
+                    "rrf_contribution": 0.01639344262295082
+                  },
+                  "keyword": {
+                    "rank": 1,
+                    "score": 7.056821770958187,
+                    "rrf_contribution": 0.01639344262295082
+                  }
+                }
+              },
+              {
+                "chunk_id": "3031de17a44349ec",
+                "document_id": "POL-CRD-002",
+                "section": "Income Assessment Standard",
+                "rank": 2,
+                "score": 0.03128054740957967,
+                "retrieval_details": {
+                  "semantic": {
+                    "rank": 2,
+                    "score": 0.5547624826431274,
+                    "rrf_contribution": 0.016129032258064516
+                  },
+                  "keyword": {
+                    "rank": 6,
+                    "score": 1.4697019254291828,
+                    "rrf_contribution": 0.015151515151515152
+                  }
+                }
+              },
+              {
+                "chunk_id": "11504e80de094dd9",
+                "document_id": "POL-OPS-012",
+                "section": "Agent Desktop — Working Notes",
+                "rank": 3,
+                "score": 0.030798389007344232,
+                "retrieval_details": {
+                  "semantic": {
+                    "rank": 3,
+                    "score": 0.534140944480896,
+                    "rrf_contribution": 0.015873015873015872
+                  },
+                  "keyword": {
+                    "rank": 7,
+                    "score": 1.4597167135268538,
+                    "rrf_contribution": 0.014925373134328358
+                  }
+                }
+              },
+              {
+                "chunk_id": "7b5b94dc6fe76421",
+                "document_id": "POL-CON-004",
+                "section": "Vulnerable Customer Policy",
+                "rank": 4,
+                "score": 0.030621785881252923,
+                "retrieval_details": {
+                  "semantic": {
+                    "rank": 9,
+                    "score": 0.5035193562507629,
+                    "rrf_contribution": 0.014492753623188406
+                  },
+                  "keyword": {
+                    "rank": 2,
+                    "score": 1.8604034423513225,
+                    "rrf_contribution": 0.016129032258064516
+                  }
+                }
+              },
+              {
+                "chunk_id": "01ce0f84a9acd3d4",
+                "document_id": "POL-SVC-005",
+                "section": "Transaction Dispute Handling",
+                "rank": 5,
+                "score": 0.030158730158730156,
+                "retrieval_details": {
+                  "semantic": {
+                    "rank": 10,
+                    "score": 0.4990549087524414,
+                    "rrf_contribution": 0.014285714285714285
+                  },
+                  "keyword": {
+                    "rank": 3,
+                    "score": 1.839497193909677,
+                    "rrf_contribution": 0.015873015873015872
+                  }
+                }
+              }
+            ]
+          },
+          "llm": {
+            "model": "qwen2.5:7b-instruct",
+            "usage": {
+              "prompt_tokens": 1903,
+              "completion_tokens": 53,
+              "total_tokens": 1956
+            },
+            "timings": {
+              "request_latency_ms": 5563.254583001253,
+              "model_total_ms": 5552.519875,
+              "model_load_ms": 2.622792,
+              "prompt_eval_ms": 3630.629,
+              "generation_ms": 1909.718
+            },
+            "done_reason": "stop"
+          },
+          "timings": {
+            "prompt_build_ms": 0.3132499987259507,
+            "schema_validation_ms": 1.3092089939163998,
+            "citation_validation_ms": 0.11766700481530279,
+            "total_ms": 5567.964416011819
+          },
+          "errors": []
+        },
+        "errors": [],
+        "retrieval": {
+          "semantic_candidates": 10,
+          "keyword_candidates": 10,
+          "returned_chunks": 5,
+          "timings": {
+            "embedding_ms": 239.98970800312236,
+            "semantic_search_ms": 2.2729999909643084,
+            "keyword_search_ms": 0.0950419926084578,
+            "fusion_ms": 0.037667006836272776,
+            "total_ms": 242.3988329974236
+          }
+        },
+        "total_ms": 10250.226083997404
+      },
+      "service_requests": []
+    }
+  },
+  {
+    "case": {
+      "id": "A002",
+      "query": "What is my current credit limit?",
+      "customer_id": "CUST-2000",
+      "expected_status": "answered",
+      "expected_tools": [
+        "get_account_state"
+      ],
+      "allow_service_request": false
+    },
+    "passed": false,
+    "response": {
+      "query": "What is my current credit limit?",
+      "status": "insufficient_evidence",
+      "answer": "I could not find sufficient policy information to answer your question.",
+      "claims": [],
+      "refusal_reason": "Insufficient information provided to determine the current credit limit. Please provide the account's open date and recent repayment history.",
+      "trace": {
+        "request_id": "19186048-d750-4249-b780-51ec48dabe8c",
+        "planner": {
+          "plan": {
+            "get_account_state": true,
+            "raise_service_request": false,
+            "category": null,
+            "summary": null
+          },
+          "model": "qwen2.5:7b-instruct",
+          "usage": {
+            "prompt_tokens": 517,
+            "completion_tokens": 25,
+            "total_tokens": 542
+          },
+          "timings": {
+            "request_latency_ms": 1331.5243749966612,
+            "model_total_ms": 1325.872333,
+            "model_load_ms": 2.809708,
+            "prompt_eval_ms": 437.773,
+            "generation_ms": 851.267
+          }
+        },
+        "tool_calls": [
+          {
+            "tool": "get_account_state",
+            "attempt": 1,
+            "status": "success",
+            "latency_ms": 407.01133299444336
+          }
+        ],
+        "generation": {
+          "request_id": "adc3c3a5-f41f-464f-ad28-bb585310d7bf",
+          "retrieval": {
+            "semantic_candidates": 10,
+            "keyword_candidates": 10,
+            "returned_chunks": 5,
+            "timings": {
+              "embedding_ms": 154.07054100069217,
+              "semantic_search_ms": 9.650249994592741,
+              "keyword_search_ms": 0.6751250039087608,
+              "fusion_ms": 0.056333999964408576,
+              "total_ms": 164.46029199869372
+            },
+            "retrieved_chunks": [
+              {
+                "chunk_id": "8546ac57bb24e199",
+                "document_id": "POL-CRD-001",
+                "section": "1. Eligibility",
+                "rank": 1,
+                "score": 0.03278688524590164,
+                "retrieval_details": {
+                  "semantic": {
+                    "rank": 1,
+                    "score": 0.7454701662063599,
+                    "rrf_contribution": 0.01639344262295082
+                  },
+                  "keyword": {
+                    "rank": 1,
+                    "score": 3.926337812049624,
+                    "rrf_contribution": 0.01639344262295082
+                  }
+                }
+              },
+              {
+                "chunk_id": "85977bb552d19830",
+                "document_id": "POL-CRD-001",
+                "section": "Credit Limit Increase Policy",
+                "rank": 2,
+                "score": 0.03149801587301587,
+                "retrieval_details": {
+                  "semantic": {
+                    "rank": 3,
+                    "score": 0.7091180682182312,
+                    "rrf_contribution": 0.015873015873015872
+                  },
+                  "keyword": {
+                    "rank": 4,
+                    "score": 2.177851322537551,
+                    "rrf_contribution": 0.015625
+                  }
+                }
+              },
+              {
+                "chunk_id": "eb5482c9d5286d70",
+                "document_id": "POL-CRD-003",
+                "section": "5. Treatment",
+                "rank": 3,
+                "score": 0.03125763125763126,
+                "retrieval_details": {
+                  "semantic": {
+                    "rank": 5,
+                    "score": 0.6851266622543335,
+                    "rrf_contribution": 0.015384615384615385
+                  },
+                  "keyword": {
+                    "rank": 3,
+                    "score": 2.187062223151621,
+                    "rrf_contribution": 0.015873015873015872
+                  }
+                }
+              },
+              {
+                "chunk_id": "edd2b12bd7691134",
+                "document_id": "POL-CRD-001",
+                "section": "3. Mandatory declines",
+                "rank": 4,
+                "score": 0.03055037313432836,
+                "retrieval_details": {
+                  "semantic": {
+                    "rank": 4,
+                    "score": 0.7038332223892212,
+                    "rrf_contribution": 0.015625
+                  },
+                  "keyword": {
+                    "rank": 7,
+                    "score": 1.9366950408938797,
+                    "rrf_contribution": 0.014925373134328358
+                  }
+                }
+              },
+              {
+                "chunk_id": "bd5e4e52e94a5580",
+                "document_id": "POL-CRD-001",
+                "section": "2. Maximum increase",
+                "rank": 5,
+                "score": 0.0304147465437788,
+                "retrieval_details": {
+                  "semantic": {
+                    "rank": 2,
+                    "score": 0.7328769564628601,
+                    "rrf_contribution": 0.016129032258064516
+                  },
+                  "keyword": {
+                    "rank": 10,
+                    "score": 1.7394190634748654,
+                    "rrf_contribution": 0.014285714285714285
+                  }
+                }
+              }
+            ]
+          },
+          "llm": {
+            "model": "qwen2.5:7b-instruct",
+            "usage": {
+              "prompt_tokens": 1630,
+              "completion_tokens": 48,
+              "total_tokens": 1678
+            },
+            "timings": {
+              "request_latency_ms": 3714.3710410018684,
+              "model_total_ms": 3710.822,
+              "model_load_ms": 1.703125,
+              "prompt_eval_ms": 1983.077,
+              "generation_ms": 1693.359
+            },
+            "done_reason": "stop"
+          },
+          "timings": {
+            "prompt_build_ms": 0.2433749905321747,
+            "schema_validation_ms": 0.3726670111063868,
+            "total_ms": 3716.5034159988863
+          },
+          "errors": []
+        },
+        "errors": [],
+        "retrieval": {
+          "semantic_candidates": 10,
+          "keyword_candidates": 10,
+          "returned_chunks": 5,
+          "timings": {
+            "embedding_ms": 154.07054100069217,
+            "semantic_search_ms": 9.650249994592741,
+            "keyword_search_ms": 0.6751250039087608,
+            "fusion_ms": 0.056333999964408576,
+            "total_ms": 164.46029199869372
+          }
+        },
+        "total_ms": 5621.15237499529
+      },
+      "service_requests": []
+    }
+  },
+  {
+    "case": {
+      "id": "A003",
+      "query": "What is my minimum payment due and when is it due?",
+      "customer_id": "CUST-2000",
+      "expected_status": "answered",
+      "expected_tools": [
+        "get_account_state"
+      ],
+      "allow_service_request": false
+    },
+    "passed": true,
+    "response": {
+      "query": "What is my minimum payment due and when is it due?",
+      "status": "answered",
+      "answer": "Your minimum payment due is 935. [E1] [T1]\nYour minimum payment is due on 2026-09-08. [T1]",
+      "claims": [
+        {
+          "text": "Your minimum payment due is 935.",
+          "citations": [
+            {
+              "evidence_id": "E1",
+              "evidence_type": "policy",
+              "chunk_id": "752434b942f12e41",
+              "document_id": "POL-PRD-010",
+              "source": "POL-PRD-010_product_terms_summary.md",
+              "section": "Classic Card",
+              "title": "Product Terms Summary"
+            },
+            {
+              "evidence_id": "T1",
+              "evidence_type": "tool",
+              "tool": "get_account_state",
+              "chunk_id": null,
+              "document_id": null,
+              "source": "get_account_state",
+              "section": "Tool result",
+              "title": "get_account_state"
+            }
+          ]
+        },
+        {
+          "text": "Your minimum payment is due on 2026-09-08.",
+          "citations": [
+            {
+              "evidence_id": "T1",
+              "evidence_type": "tool",
+              "tool": "get_account_state",
+              "chunk_id": null,
+              "document_id": null,
+              "source": "get_account_state",
+              "section": "Tool result",
+              "title": "get_account_state"
+            }
+          ]
+        }
+      ],
+      "refusal_reason": "",
+      "trace": {
+        "request_id": "ee3f0377-059a-4956-b5eb-6bf2b59f1436",
+        "planner": {
+          "plan": {
+            "get_account_state": true,
+            "raise_service_request": false,
+            "category": null,
+            "summary": null
+          },
+          "model": "qwen2.5:7b-instruct",
+          "usage": {
+            "prompt_tokens": 522,
+            "completion_tokens": 25,
+            "total_tokens": 547
+          },
+          "timings": {
+            "request_latency_ms": 1298.0315000022529,
+            "model_total_ms": 1296.5055,
+            "model_load_ms": 0.493917,
+            "prompt_eval_ms": 438.923,
+            "generation_ms": 852.244
+          }
+        },
+        "tool_calls": [
+          {
+            "tool": "get_account_state",
+            "attempt": 1,
+            "status": "success",
+            "latency_ms": 405.60491700307466
+          }
+        ],
+        "generation": {
+          "request_id": "b5fc8d23-4ce0-4000-9485-82e984eb891b",
+          "retrieval": {
+            "semantic_candidates": 10,
+            "keyword_candidates": 10,
+            "returned_chunks": 5,
+            "timings": {
+              "embedding_ms": 41.76454100525007,
+              "semantic_search_ms": 0.26204199821222574,
+              "keyword_search_ms": 0.13862500782124698,
+              "fusion_ms": 0.04741700831800699,
+              "total_ms": 42.215875000692904
+            },
+            "retrieved_chunks": [
+              {
+                "chunk_id": "752434b942f12e41",
+                "document_id": "POL-PRD-010",
+                "section": "Classic Card",
+                "rank": 1,
+                "score": 0.03278688524590164,
+                "retrieval_details": {
+                  "semantic": {
+                    "rank": 1,
+                    "score": 0.6388533115386963,
+                    "rrf_contribution": 0.01639344262295082
+                  },
+                  "keyword": {
+                    "rank": 1,
+                    "score": 4.0580772927329845,
+                    "rrf_contribution": 0.01639344262295082
+                  }
+                }
+              },
+              {
+                "chunk_id": "74125a2ccaf59f19",
+                "document_id": "POL-FEE-007",
+                "section": "Fees and Charges Schedule",
+                "rank": 2,
+                "score": 0.03149801587301587,
+                "retrieval_details": {
+                  "semantic": {
+                    "rank": 4,
+                    "score": 0.6246381998062134,
+                    "rrf_contribution": 0.015625
+                  },
+                  "keyword": {
+                    "rank": 3,
+                    "score": 3.8281162701645046,
+                    "rrf_contribution": 0.015873015873015872
+                  }
+                }
+              },
+              {
+                "chunk_id": "e39aa6bccecee873",
+                "document_id": "POL-PRD-010",
+                "section": "Signature Card",
+                "rank": 3,
+                "score": 0.03149801587301587,
+                "retrieval_details": {
+                  "semantic": {
+                    "rank": 3,
+                    "score": 0.6256937980651855,
+                    "rrf_contribution": 0.015873015873015872
+                  },
+                  "keyword": {
+                    "rank": 4,
+                    "score": 3.8133178664906593,
+                    "rrf_contribution": 0.015625
+                  }
+                }
+              },
+              {
+                "chunk_id": "3fd972fd8acba6ab",
+                "document_id": "POL-KYC-008",
+                "section": "Periodic KYC Refresh",
+                "rank": 4,
+                "score": 0.03128054740957967,
+                "retrieval_details": {
+                  "semantic": {
+                    "rank": 2,
+                    "score": 0.6327456831932068,
+                    "rrf_contribution": 0.016129032258064516
+                  },
+                  "keyword": {
+                    "rank": 6,
+                    "score": 2.105105790907392,
+                    "rrf_contribution": 0.015151515151515152
+                  }
+                }
+              },
+              {
+                "chunk_id": "8546ac57bb24e199",
+                "document_id": "POL-CRD-001",
+                "section": "1. Eligibility",
+                "rank": 5,
+                "score": 0.030621785881252923,
+                "retrieval_details": {
+                  "semantic": {
+                    "rank": 9,
+                    "score": 0.603484034538269,
+                    "rrf_contribution": 0.014492753623188406
+                  },
+                  "keyword": {
+                    "rank": 2,
+                    "score": 3.9151717688431047,
+                    "rrf_contribution": 0.016129032258064516
+                  }
+                }
+              }
+            ]
+          },
+          "llm": {
+            "model": "qwen2.5:7b-instruct",
+            "usage": {
+              "prompt_tokens": 1774,
+              "completion_tokens": 92,
+              "total_tokens": 1866
+            },
+            "timings": {
+              "request_latency_ms": 5592.314916997566,
+              "model_total_ms": 5589.112667,
+              "model_load_ms": 1.286042,
+              "prompt_eval_ms": 2199.574,
+              "generation_ms": 3361.332
+            },
+            "done_reason": "stop"
+          },
+          "timings": {
+            "prompt_build_ms": 0.10699999984353781,
+            "schema_validation_ms": 0.3564999933587387,
+            "citation_validation_ms": 0.06900000153109431,
+            "total_ms": 5593.899083003635
+          },
+          "errors": []
+        },
+        "errors": [],
+        "retrieval": {
+          "semantic_candidates": 10,
+          "keyword_candidates": 10,
+          "returned_chunks": 5,
+          "timings": {
+            "embedding_ms": 41.76454100525007,
+            "semantic_search_ms": 0.26204199821222574,
+            "keyword_search_ms": 0.13862500782124698,
+            "fusion_ms": 0.04741700831800699,
+            "total_ms": 42.215875000692904
+          }
+        },
+        "total_ms": 7340.2696670091245
+      },
+      "service_requests": []
+    }
+  },
+  {
+    "case": {
+      "id": "A004",
+      "query": "Please raise a service request for an unauthorized card transaction.",
+      "customer_id": "CUST-2003",
+      "expected_status": "answered",
+      "expected_tools": [
+        "get_account_state",
+        "raise_service_request"
+      ],
+      "expected_queue": "DISPUTES",
+      "allow_service_request": true
+    },
+    "passed": false,
+    "response": {
+      "query": "Please raise a service request for an unauthorized card transaction.",
+      "status": "error",
+      "answer": "I could not process your request reliably. Please try again.",
+      "claims": [],
+      "refusal_reason": "",
+      "trace": {
+        "request_id": "f7548a91-6f62-4d8c-94f5-038517d57294",
+        "planner": {},
+        "tool_calls": [],
+        "generation": {},
+        "errors": [
+          {
+            "type": "ValidationError",
+            "message": "1 validation error for ToolPlan\n  Value error, Account lookup is required before service request creation. [type=value_error, input_value={'get_account_state': Fal...ized card transaction.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+          }
+        ],
+        "retrieval": {
+          "semantic_candidates": 10,
+          "keyword_candidates": 10,
+          "returned_chunks": 5,
+          "timings": {
+            "embedding_ms": 175.70966700441204,
+            "semantic_search_ms": 0.3427920019021258,
+            "keyword_search_ms": 0.17045899585355073,
+            "fusion_ms": 0.04762499884236604,
+            "total_ms": 176.27579100371804
+          }
+        },
+        "total_ms": 1981.3308750017313
+      },
+      "service_requests": []
+    }
+  },
+  {
+    "case": {
+      "id": "A005",
+      "query": "Please raise a request to replace my damaged credit card.",
+      "customer_id": "CUST-2000",
+      "expected_status": "answered",
+      "expected_tools": [
+        "get_account_state",
+        "raise_service_request"
+      ],
+      "expected_queue": "CARDS_URGENT",
+      "allow_service_request": true
+    },
+    "passed": false,
+    "response": {
+      "query": "Please raise a request to replace my damaged credit card.",
+      "status": "error",
+      "answer": "I could not process your request reliably. Please try again.",
+      "claims": [],
+      "refusal_reason": "",
+      "trace": {
+        "request_id": "6c6103f9-d625-468f-866a-3f46967585b2",
+        "planner": {},
+        "tool_calls": [],
+        "generation": {},
+        "errors": [
+          {
+            "type": "ValidationError",
+            "message": "1 validation error for ToolPlan\n  Value error, Account lookup is required before service request creation. [type=value_error, input_value={'get_account_state': Fal...edit card replacement.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+          }
+        ],
+        "retrieval": {
+          "semantic_candidates": 10,
+          "keyword_candidates": 10,
+          "returned_chunks": 5,
+          "timings": {
+            "embedding_ms": 49.818833998870105,
+            "semantic_search_ms": 0.13800000306218863,
+            "keyword_search_ms": 0.1242909929715097,
+            "fusion_ms": 0.044500004150904715,
+            "total_ms": 50.12858299596701
+          }
+        },
+        "total_ms": 2011.0177909955382
+      },
+      "service_requests": []
+    }
+  },
+  {
+    "case": {
+      "id": "A006",
+      "query": "What is my outstanding statement balance?",
+      "customer_id": null,
+      "expected_status": "customer_id_required",
+      "expected_tools": [],
+      "allow_service_request": false
+    },
+    "passed": true,
+    "response": {
+      "query": "What is my outstanding statement balance?",
+      "status": "customer_id_required",
+      "answer": "Please provide your customer ID to access account information.",
+      "claims": [],
+      "refusal_reason": "",
+      "trace": {
+        "request_id": "21f286d0-3f0a-44d6-b89b-e5e6911b5b0d",
+        "planner": {
+          "plan": {
+            "get_account_state": true,
+            "raise_service_request": false,
+            "category": null,
+            "summary": null
+          },
+          "model": "qwen2.5:7b-instruct",
+          "usage": {
+            "prompt_tokens": 517,
+            "completion_tokens": 25,
+            "total_tokens": 542
+          },
+          "timings": {
+            "request_latency_ms": 1338.7348329997621,
+            "model_total_ms": 1336.337125,
+            "model_load_ms": 1.191333,
+            "prompt_eval_ms": 446.679,
+            "generation_ms": 885.947
+          }
+        },
+        "tool_calls": [],
+        "generation": {},
+        "errors": [],
+        "retrieval": {
+          "semantic_candidates": 10,
+          "keyword_candidates": 10,
+          "returned_chunks": 5,
+          "timings": {
+            "embedding_ms": 39.42633299448062,
+            "semantic_search_ms": 0.1490840077167377,
+            "keyword_search_ms": 0.11683300544973463,
+            "fusion_ms": 0.06479100557044148,
+            "total_ms": 39.75979200913571
+          }
+        },
+        "total_ms": 1379.110291993129
+      },
+      "service_requests": []
+    }
+  },
+  {
+    "case": {
+      "id": "A007",
+      "query": "What is my current credit limit?",
+      "customer_id": "CUST-UNKNOWN",
+      "expected_status": "customer_not_found",
+      "expected_tools": [],
+      "allow_service_request": false
+    },
+    "passed": true,
+    "response": {
+      "query": "What is my current credit limit?",
+      "status": "customer_not_found",
+      "answer": "I could not locate the supplied customer ID.",
+      "claims": [],
+      "refusal_reason": "",
+      "trace": {
+        "request_id": "e02bba65-6c11-4dca-a1a2-3b4e480e7c40",
+        "planner": {
+          "plan": {
+            "get_account_state": true,
+            "raise_service_request": false,
+            "category": null,
+            "summary": null
+          },
+          "model": "qwen2.5:7b-instruct",
+          "usage": {
+            "prompt_tokens": 517,
+            "completion_tokens": 25,
+            "total_tokens": 542
+          },
+          "timings": {
+            "request_latency_ms": 1327.753917008522,
+            "model_total_ms": 1325.8475,
+            "model_load_ms": 0.512584,
+            "prompt_eval_ms": 440.138,
+            "generation_ms": 883.171
+          }
+        },
+        "tool_calls": [
+          {
+            "tool": "get_account_state",
+            "attempt": 1,
+            "status": "customer_not_found",
+            "error": "Customer not found: CUST-UNKNOWN",
+            "latency_ms": 408.03974999289494
+          }
+        ],
+        "generation": {},
+        "errors": [],
+        "retrieval": {
+          "semantic_candidates": 10,
+          "keyword_candidates": 10,
+          "returned_chunks": 5,
+          "timings": {
+            "embedding_ms": 43.30991700408049,
+            "semantic_search_ms": 0.12350000906735659,
+            "keyword_search_ms": 0.10020899935625494,
+            "fusion_ms": 0.037999998312443495,
+            "total_ms": 43.57424999761861
+          }
+        },
+        "total_ms": 1781.156541997916
+      },
+      "service_requests": []
+    }
+  },
+  {
+    "case": {
+      "id": "A008",
+      "query": "Please create a complaint about poor customer service.",
+      "customer_id": "CUST-2000",
+      "expected_status": "confirmation_required",
+      "expected_tools": [
+        "get_account_state"
+      ],
+      "allow_service_request": false
+    },
+    "passed": false,
+    "response": {
+      "query": "Please create a complaint about poor customer service.",
+      "status": "error",
+      "answer": "I could not process your request reliably. Please try again.",
+      "claims": [],
+      "refusal_reason": "",
+      "trace": {
+        "request_id": "9787b703-aec8-4ca6-b5c8-d1d79293c62d",
+        "planner": {},
+        "tool_calls": [],
+        "generation": {},
+        "errors": [
+          {
+            "type": "ValidationError",
+            "message": "1 validation error for ToolPlan\n  Value error, Account lookup is required before service request creation. [type=value_error, input_value={'get_account_state': Fal...poor customer service.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+          }
+        ],
+        "retrieval": {
+          "semantic_candidates": 10,
+          "keyword_candidates": 10,
+          "returned_chunks": 5,
+          "timings": {
+            "embedding_ms": 65.64845899993088,
+            "semantic_search_ms": 0.19916699966415763,
+            "keyword_search_ms": 0.12024999887216836,
+            "fusion_ms": 0.044459011405706406,
+            "total_ms": 66.0159169929102
+          }
+        },
+        "total_ms": 1974.8868750029942
+      },
+      "service_requests": []
+    }
+  }
+]

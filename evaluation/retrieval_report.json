@@ -1,0 +1,1897 @@
+[
+  {
+    "summary": {
+      "mode": "semantic",
+      "top_k": 3,
+      "total_queries": 12,
+      "hit_rate": 0.8333333333333334,
+      "recall": 0.75,
+      "mrr": 0.7361111111111112,
+      "average_latency_ms": 5.808059167369113,
+      "p95_latency_ms": 9.257442007219652
+    },
+    "cases": [
+      {
+        "case_id": "R001",
+        "category": "semantic",
+        "query": "How does the bank calculate my monthly earnings?",
+        "expected_chunk_ids": [
+          "3031de17a44349ec"
+        ],
+        "retrieved_chunk_ids": [
+          "3031de17a44349ec",
+          "9773805dba0e341e",
+          "7d2ce36b1c81b184"
+        ],
+        "retrieved_sections": [
+          {
+            "rank": 1,
+            "document_id": "POL-CRD-002",
+            "section": "Income Assessment Standard",
+            "score": 0.6796447038650513
+          },
+          {
+            "rank": 2,
+            "document_id": "POL-CRD-011",
+            "section": "Limit Review Cycle",
+            "score": 0.6034504175186157
+          },
+          {
+            "rank": 3,
+            "document_id": "POL-PRD-010",
+            "section": "Personal Loan",
+            "score": 0.6034345030784607
+          }
+        ],
+        "metrics": {
+          "hit": 1,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0
+        },
+        "latency_ms": 9.449667006265372,
+        "trace": {
+          "top_k": 3,
+          "semantic_candidates": 3,
+          "keyword_candidates": 0,
+          "returned_chunks": 3,
+          "timings": {
+            "embedding_ms": 9.340790988062508,
+            "semantic_search_ms": 0.10699999984353781,
+            "keyword_search_ms": 0.0,
+            "fusion_ms": 0.0,
+            "total_ms": 9.449667006265372
+          }
+        }
+      },
+      {
+        "case_id": "R002",
+        "category": "semantic",
+        "query": "I have never borrowed money before. Can I still get a higher card limit?",
+        "expected_chunk_ids": [
+          "eb5482c9d5286d70"
+        ],
+        "retrieved_chunk_ids": [
+          "8546ac57bb24e199",
+          "edd2b12bd7691134",
+          "bd5e4e52e94a5580"
+        ],
+        "retrieved_sections": [
+          {
+            "rank": 1,
+            "document_id": "POL-CRD-001",
+            "section": "1. Eligibility",
+            "score": 0.7133427858352661
+          },
+          {
+            "rank": 2,
+            "document_id": "POL-CRD-001",
+            "section": "3. Mandatory declines",
+            "score": 0.6875235438346863
+          },
+          {
+            "rank": 3,
+            "document_id": "POL-CRD-001",
+            "section": "2. Maximum increase",
+            "score": 0.6604301929473877
+          }
+        ],
+        "metrics": {
+          "hit": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0
+        },
+        "latency_ms": 9.100167008000426,
+        "trace": {
+          "top_k": 3,
+          "semantic_candidates": 3,
+          "keyword_candidates": 0,
+          "returned_chunks": 3,
+          "timings": {
+            "embedding_ms": 9.006874999613501,
+            "semantic_search_ms": 0.08120900020003319,
+            "keyword_search_ms": 0.0,
+            "fusion_ms": 0.0,
+            "total_ms": 9.100167008000426
+          }
+        }
+      },
+      {
+        "case_id": "R003",
+        "category": "keyword",
+        "query": "What does AA04 mean?",
+        "expected_chunk_ids": [
+          "2ce3c933a4fcdf45"
+        ],
+        "retrieved_chunk_ids": [
+          "2ce3c933a4fcdf45",
+          "ab32b9d6bfd00833",
+          "7b5b94dc6fe76421"
+        ],
+        "retrieved_sections": [
+          {
+            "rank": 1,
+            "document_id": "POL-GOV-009",
+            "section": "Adverse Action Reasons",
+            "score": 0.591667890548706
+          },
+          {
+            "rank": 2,
+            "document_id": "POL-PRD-010",
+            "section": "Product Terms Summary",
+            "score": 0.5156693458557129
+          },
+          {
+            "rank": 3,
+            "document_id": "POL-CON-004",
+            "section": "Vulnerable Customer Policy",
+            "score": 0.5052673816680908
+          }
+        ],
+        "metrics": {
+          "hit": 1,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0
+        },
+        "latency_ms": 7.757542000035755,
+        "trace": {
+          "top_k": 3,
+          "semantic_candidates": 3,
+          "keyword_candidates": 0,
+          "returned_chunks": 3,
+          "timings": {
+            "embedding_ms": 7.6752919994760305,
+            "semantic_search_ms": 0.08116599929053336,
+            "keyword_search_ms": 0.0,
+            "fusion_ms": 0.0,
+            "total_ms": 7.757542000035755
+          }
+        }
+      },
+      {
+        "case_id": "R004",
+        "category": "keyword",
+        "query": "CARDS_URGENT SLA",
+        "expected_chunk_ids": [
+          "795c40d4a6322acf"
+        ],
+        "retrieved_chunk_ids": [
+          "795c40d4a6322acf",
+          "11504e80de094dd9",
+          "01ce0f84a9acd3d4"
+        ],
+        "retrieved_sections": [
+          {
+            "rank": 1,
+            "document_id": "POL-SVC-006",
+            "section": "Service Request Routing",
+            "score": 0.7071666717529297
+          },
+          {
+            "rank": 2,
+            "document_id": "POL-OPS-012",
+            "section": "Agent Desktop — Working Notes",
+            "score": 0.6033970713615417
+          },
+          {
+            "rank": 3,
+            "document_id": "POL-SVC-005",
+            "section": "Transaction Dispute Handling",
+            "score": 0.5980058908462524
+          }
+        ],
+        "metrics": {
+          "hit": 1,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0
+        },
+        "latency_ms": 7.198500010417774,
+        "trace": {
+          "top_k": 3,
+          "semantic_candidates": 3,
+          "keyword_candidates": 0,
+          "returned_chunks": 3,
+          "timings": {
+            "embedding_ms": 7.136790998629294,
+            "semantic_search_ms": 0.060834005125798285,
+            "keyword_search_ms": 0.0,
+            "fusion_ms": 0.0,
+            "total_ms": 7.198500010417774
+          }
+        }
+      },
+      {
+        "case_id": "R005",
+        "category": "keyword",
+        "query": "POL-CRD-001 Section 3",
+        "expected_chunk_ids": [
+          "edd2b12bd7691134"
+        ],
+        "retrieved_chunk_ids": [
+          "35b2835c5777195e",
+          "85977bb552d19830",
+          "3031de17a44349ec"
+        ],
+        "retrieved_sections": [
+          {
+            "rank": 1,
+            "document_id": "POL-CRD-003",
+            "section": "Thin-File and New-to-Credit Customers",
+            "score": 0.7054480910301208
+          },
+          {
+            "rank": 2,
+            "document_id": "POL-CRD-001",
+            "section": "Credit Limit Increase Policy",
+            "score": 0.6751405000686646
+          },
+          {
+            "rank": 3,
+            "document_id": "POL-CRD-002",
+            "section": "Income Assessment Standard",
+            "score": 0.6726206541061401
+          }
+        ],
+        "metrics": {
+          "hit": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0
+        },
+        "latency_ms": 7.410624995827675,
+        "trace": {
+          "top_k": 3,
+          "semantic_candidates": 3,
+          "keyword_candidates": 0,
+          "returned_chunks": 3,
+          "timings": {
+            "embedding_ms": 7.35679198987782,
+            "semantic_search_ms": 0.053041003411635756,
+            "keyword_search_ms": 0.0,
+            "fusion_ms": 0.0,
+            "total_ms": 7.410624995827675
+          }
+        }
+      },
+      {
+        "case_id": "R006",
+        "category": "numeric",
+        "query": "What is the foreign currency markup?",
+        "expected_chunk_ids": [
+          "74125a2ccaf59f19"
+        ],
+        "retrieved_chunk_ids": [
+          "74125a2ccaf59f19",
+          "3031de17a44349ec",
+          "11504e80de094dd9"
+        ],
+        "retrieved_sections": [
+          {
+            "rank": 1,
+            "document_id": "POL-FEE-007",
+            "section": "Fees and Charges Schedule",
+            "score": 0.5862452983856201
+          },
+          {
+            "rank": 2,
+            "document_id": "POL-CRD-002",
+            "section": "Income Assessment Standard",
+            "score": 0.5547624826431274
+          },
+          {
+            "rank": 3,
+            "document_id": "POL-OPS-012",
+            "section": "Agent Desktop — Working Notes",
+            "score": 0.534140944480896
+          }
+        ],
+        "metrics": {
+          "hit": 1,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0
+        },
+        "latency_ms": 4.644624990760349,
+        "trace": {
+          "top_k": 3,
+          "semantic_candidates": 3,
+          "keyword_candidates": 0,
+          "returned_chunks": 3,
+          "timings": {
+            "embedding_ms": 4.59712500742171,
+            "semantic_search_ms": 0.046542001655325294,
+            "keyword_search_ms": 0.0,
+            "fusion_ms": 0.0,
+            "total_ms": 4.644624990760349
+          }
+        }
+      },
+      {
+        "case_id": "R007",
+        "category": "numeric",
+        "query": "How many domestic lounge visits does the Signature card provide?",
+        "expected_chunk_ids": [
+          "e39aa6bccecee873"
+        ],
+        "retrieved_chunk_ids": [
+          "e39aa6bccecee873",
+          "11504e80de094dd9",
+          "8546ac57bb24e199"
+        ],
+        "retrieved_sections": [
+          {
+            "rank": 1,
+            "document_id": "POL-PRD-010",
+            "section": "Signature Card",
+            "score": 0.7329341173171997
+          },
+          {
+            "rank": 2,
+            "document_id": "POL-OPS-012",
+            "section": "Agent Desktop — Working Notes",
+            "score": 0.6427325010299683
+          },
+          {
+            "rank": 3,
+            "document_id": "POL-CRD-001",
+            "section": "1. Eligibility",
+            "score": 0.5590720176696777
+          }
+        ],
+        "metrics": {
+          "hit": 1,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0
+        },
+        "latency_ms": 3.906874990207143,
+        "trace": {
+          "top_k": 3,
+          "semantic_candidates": 3,
+          "keyword_candidates": 0,
+          "returned_chunks": 3,
+          "timings": {
+            "embedding_ms": 3.8653749943478033,
+            "semantic_search_ms": 0.040708997403271496,
+            "keyword_search_ms": 0.0,
+            "fusion_ms": 0.0,
+            "total_ms": 3.906874990207143
+          }
+        }
+      },
+      {
+        "case_id": "R008",
+        "category": "semantic",
+        "query": "Can I get a higher credit limit while a disputed transaction is being investigated?",
+        "expected_chunk_ids": [
+          "01ce0f84a9acd3d4",
+          "edd2b12bd7691134"
+        ],
+        "retrieved_chunk_ids": [
+          "01ce0f84a9acd3d4",
+          "edd2b12bd7691134",
+          "8546ac57bb24e199"
+        ],
+        "retrieved_sections": [
+          {
+            "rank": 1,
+            "document_id": "POL-SVC-005",
+            "section": "Transaction Dispute Handling",
+            "score": 0.7248272895812988
+          },
+          {
+            "rank": 2,
+            "document_id": "POL-CRD-001",
+            "section": "3. Mandatory declines",
+            "score": 0.703082799911499
+          },
+          {
+            "rank": 3,
+            "document_id": "POL-CRD-001",
+            "section": "1. Eligibility",
+            "score": 0.6789518594741821
+          }
+        ],
+        "metrics": {
+          "hit": 1,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0
+        },
+        "latency_ms": 3.975333005655557,
+        "trace": {
+          "top_k": 3,
+          "semantic_candidates": 3,
+          "keyword_candidates": 0,
+          "returned_chunks": 3,
+          "timings": {
+            "embedding_ms": 3.9238750032382086,
+            "semantic_search_ms": 0.05075000808574259,
+            "keyword_search_ms": 0.0,
+            "fusion_ms": 0.0,
+            "total_ms": 3.975333005655557
+          }
+        }
+      },
+      {
+        "case_id": "R009",
+        "category": "multi_policy",
+        "query": "Can a vulnerable customer receive a credit limit increase?",
+        "expected_chunk_ids": [
+          "7b5b94dc6fe76421",
+          "edd2b12bd7691134"
+        ],
+        "retrieved_chunk_ids": [
+          "8546ac57bb24e199",
+          "bd5e4e52e94a5580",
+          "edd2b12bd7691134"
+        ],
+        "retrieved_sections": [
+          {
+            "rank": 1,
+            "document_id": "POL-CRD-001",
+            "section": "1. Eligibility",
+            "score": 0.7651791572570801
+          },
+          {
+            "rank": 2,
+            "document_id": "POL-CRD-001",
+            "section": "2. Maximum increase",
+            "score": 0.7474805116653442
+          },
+          {
+            "rank": 3,
+            "document_id": "POL-CRD-001",
+            "section": "3. Mandatory declines",
+            "score": 0.7323996424674988
+          }
+        ],
+        "metrics": {
+          "hit": 1,
+          "recall": 0.5,
+          "reciprocal_rank": 0.3333333333333333
+        },
+        "latency_ms": 4.647416993975639,
+        "trace": {
+          "top_k": 3,
+          "semantic_candidates": 3,
+          "keyword_candidates": 0,
+          "returned_chunks": 3,
+          "timings": {
+            "embedding_ms": 4.588959011016414,
+            "semantic_search_ms": 0.05758399493061006,
+            "keyword_search_ms": 0.0,
+            "fusion_ms": 0.0,
+            "total_ms": 4.647416993975639
+          }
+        }
+      },
+      {
+        "case_id": "R010",
+        "category": "contradiction",
+        "query": "Can I request another credit limit increase three months after my last increase?",
+        "expected_chunk_ids": [
+          "edd2b12bd7691134",
+          "9773805dba0e341e"
+        ],
+        "retrieved_chunk_ids": [
+          "8546ac57bb24e199",
+          "edd2b12bd7691134",
+          "bd5e4e52e94a5580"
+        ],
+        "retrieved_sections": [
+          {
+            "rank": 1,
+            "document_id": "POL-CRD-001",
+            "section": "1. Eligibility",
+            "score": 0.7719550132751465
+          },
+          {
+            "rank": 2,
+            "document_id": "POL-CRD-001",
+            "section": "3. Mandatory declines",
+            "score": 0.7680503129959106
+          },
+          {
+            "rank": 3,
+            "document_id": "POL-CRD-001",
+            "section": "2. Maximum increase",
+            "score": 0.7626818418502808
+          }
+        ],
+        "metrics": {
+          "hit": 1,
+          "recall": 0.5,
+          "reciprocal_rank": 0.5
+        },
+        "latency_ms": 4.085334003320895,
+        "trace": {
+          "top_k": 3,
+          "semantic_candidates": 3,
+          "keyword_candidates": 0,
+          "returned_chunks": 3,
+          "timings": {
+            "embedding_ms": 4.030500000226311,
+            "semantic_search_ms": 0.0541660119779408,
+            "keyword_search_ms": 0.0,
+            "fusion_ms": 0.0,
+            "total_ms": 4.085334003320895
+          }
+        }
+      },
+      {
+        "case_id": "R011",
+        "category": "semantic",
+        "query": "Will my account be frozen if my identity verification is overdue?",
+        "expected_chunk_ids": [
+          "3fd972fd8acba6ab"
+        ],
+        "retrieved_chunk_ids": [
+          "3fd972fd8acba6ab",
+          "01ce0f84a9acd3d4",
+          "edd2b12bd7691134"
+        ],
+        "retrieved_sections": [
+          {
+            "rank": 1,
+            "document_id": "POL-KYC-008",
+            "section": "Periodic KYC Refresh",
+            "score": 0.6652705669403076
+          },
+          {
+            "rank": 2,
+            "document_id": "POL-SVC-005",
+            "section": "Transaction Dispute Handling",
+            "score": 0.6183558702468872
+          },
+          {
+            "rank": 3,
+            "document_id": "POL-CRD-001",
+            "section": "3. Mandatory declines",
+            "score": 0.590524435043335
+          }
+        ],
+        "metrics": {
+          "hit": 1,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0
+        },
+        "latency_ms": 3.872875007800758,
+        "trace": {
+          "top_k": 3,
+          "semantic_candidates": 3,
+          "keyword_candidates": 0,
+          "returned_chunks": 3,
+          "timings": {
+            "embedding_ms": 3.830499990726821,
+            "semantic_search_ms": 0.04170800093561411,
+            "keyword_search_ms": 0.0,
+            "fusion_ms": 0.0,
+            "total_ms": 3.872875007800758
+          }
+        }
+      },
+      {
+        "case_id": "R012",
+        "category": "numeric",
+        "query": "Can I repay my personal loan early and what will it cost?",
+        "expected_chunk_ids": [
+          "7d2ce36b1c81b184"
+        ],
+        "retrieved_chunk_ids": [
+          "7d2ce36b1c81b184",
+          "edd2b12bd7691134",
+          "eb5482c9d5286d70"
+        ],
+        "retrieved_sections": [
+          {
+            "rank": 1,
+            "document_id": "POL-PRD-010",
+            "section": "Personal Loan",
+            "score": 0.676018476486206
+          },
+          {
+            "rank": 2,
+            "document_id": "POL-CRD-001",
+            "section": "3. Mandatory declines",
+            "score": 0.6071696281433105
+          },
+          {
+            "rank": 3,
+            "document_id": "POL-CRD-003",
+            "section": "5. Treatment",
+            "score": 0.5783531069755554
+          }
+        ],
+        "metrics": {
+          "hit": 1,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0
+        },
+        "latency_ms": 3.6477499961620197,
+        "trace": {
+          "top_k": 3,
+          "semantic_candidates": 3,
+          "keyword_candidates": 0,
+          "returned_chunks": 3,
+          "timings": {
+            "embedding_ms": 3.6117080016992986,
+            "semantic_search_ms": 0.03529200330376625,
+            "keyword_search_ms": 0.0,
+            "fusion_ms": 0.0,
+            "total_ms": 3.6477499961620197
+          }
+        }
+      }
+    ]
+  },
+  {
+    "summary": {
+      "mode": "keyword",
+      "top_k": 3,
+      "total_queries": 12,
+      "hit_rate": 0.9166666666666666,
+      "recall": 0.875,
+      "mrr": 0.8333333333333334,
+      "average_latency_ms": 0.05001049915639063,
+      "p95_latency_ms": 0.0800747024186421
+    },
+    "cases": [
+      {
+        "case_id": "R001",
+        "category": "semantic",
+        "query": "How does the bank calculate my monthly earnings?",
+        "expected_chunk_ids": [
+          "3031de17a44349ec"
+        ],
+        "retrieved_chunk_ids": [
+          "3031de17a44349ec",
+          "bd5e4e52e94a5580",
+          "9773805dba0e341e"
+        ],
+        "retrieved_sections": [
+          {
+            "rank": 1,
+            "document_id": "POL-CRD-002",
+            "section": "Income Assessment Standard",
+            "score": 4.0806918466445
+          },
+          {
+            "rank": 2,
+            "document_id": "POL-CRD-001",
+            "section": "2. Maximum increase",
+            "score": 3.1939485474576474
+          },
+          {
+            "rank": 3,
+            "document_id": "POL-CRD-011",
+            "section": "Limit Review Cycle",
+            "score": 2.8635978359821026
+          }
+        ],
+        "metrics": {
+          "hit": 1,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0
+        },
+        "latency_ms": 0.09116600267589092,
+        "trace": {
+          "top_k": 3,
+          "semantic_candidates": 0,
+          "keyword_candidates": 3,
+          "returned_chunks": 3,
+          "timings": {
+            "embedding_ms": 0.0,
+            "semantic_search_ms": 0.0,
+            "keyword_search_ms": 0.09020799188874662,
+            "fusion_ms": 0.0,
+            "total_ms": 0.09116600267589092
+          }
+        }
+      },
+      {
+        "case_id": "R002",
+        "category": "semantic",
+        "query": "I have never borrowed money before. Can I still get a higher card limit?",
+        "expected_chunk_ids": [
+          "eb5482c9d5286d70"
+        ],
+        "retrieved_chunk_ids": [
+          "2ce3c933a4fcdf45",
+          "11504e80de094dd9",
+          "a32500f48d115113"
+        ],
+        "retrieved_sections": [
+          {
+            "rank": 1,
+            "document_id": "POL-GOV-009",
+            "section": "Adverse Action Reasons",
+            "score": 4.555113888561362
+          },
+          {
+            "rank": 2,
+            "document_id": "POL-OPS-012",
+            "section": "Agent Desktop — Working Notes",
+            "score": 4.464499874847042
+          },
+          {
+            "rank": 3,
+            "document_id": "POL-CRD-001",
+            "section": "4. Adverse action",
+            "score": 3.577959491105684
+          }
+        ],
+        "metrics": {
+          "hit": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0
+        },
+        "latency_ms": 0.07100000220816582,
+        "trace": {
+          "top_k": 3,
+          "semantic_candidates": 0,
+          "keyword_candidates": 3,
+          "returned_chunks": 3,
+          "timings": {
+            "embedding_ms": 0.0,
+            "semantic_search_ms": 0.0,
+            "keyword_search_ms": 0.07066599209792912,
+            "fusion_ms": 0.0,
+            "total_ms": 0.07100000220816582
+          }
+        }
+      },
+      {
+        "case_id": "R003",
+        "category": "keyword",
+        "query": "What does AA04 mean?",
+        "expected_chunk_ids": [
+          "2ce3c933a4fcdf45"
+        ],
+        "retrieved_chunk_ids": [
+          "2ce3c933a4fcdf45"
+        ],
+        "retrieved_sections": [
+          {
+            "rank": 1,
+            "document_id": "POL-GOV-009",
+            "section": "Adverse Action Reasons",
+            "score": 1.9254806304963685
+          }
+        ],
+        "metrics": {
+          "hit": 1,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0
+        },
+        "latency_ms": 0.022957989131100476,
+        "trace": {
+          "top_k": 3,
+          "semantic_candidates": 0,
+          "keyword_candidates": 1,
+          "returned_chunks": 1,
+          "timings": {
+            "embedding_ms": 0.0,
+            "semantic_search_ms": 0.0,
+            "keyword_search_ms": 0.022624997654929757,
+            "fusion_ms": 0.0,
+            "total_ms": 0.022957989131100476
+          }
+        }
+      },
+      {
+        "case_id": "R004",
+        "category": "keyword",
+        "query": "CARDS_URGENT SLA",
+        "expected_chunk_ids": [
+          "795c40d4a6322acf"
+        ],
+        "retrieved_chunk_ids": [
+          "795c40d4a6322acf"
+        ],
+        "retrieved_sections": [
+          {
+            "rank": 1,
+            "document_id": "POL-SVC-006",
+            "section": "Service Request Routing",
+            "score": 10.844510828427488
+          }
+        ],
+        "metrics": {
+          "hit": 1,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0
+        },
+        "latency_ms": 0.024374996428377926,
+        "trace": {
+          "top_k": 3,
+          "semantic_candidates": 0,
+          "keyword_candidates": 1,
+          "returned_chunks": 1,
+          "timings": {
+            "embedding_ms": 0.0,
+            "semantic_search_ms": 0.0,
+            "keyword_search_ms": 0.02420799864921719,
+            "fusion_ms": 0.0,
+            "total_ms": 0.024374996428377926
+          }
+        }
+      },
+      {
+        "case_id": "R005",
+        "category": "keyword",
+        "query": "POL-CRD-001 Section 3",
+        "expected_chunk_ids": [
+          "edd2b12bd7691134"
+        ],
+        "retrieved_chunk_ids": [
+          "9773805dba0e341e",
+          "edd2b12bd7691134",
+          "3031de17a44349ec"
+        ],
+        "retrieved_sections": [
+          {
+            "rank": 1,
+            "document_id": "POL-CRD-011",
+            "section": "Limit Review Cycle",
+            "score": 5.677575815089213
+          },
+          {
+            "rank": 2,
+            "document_id": "POL-CRD-001",
+            "section": "3. Mandatory declines",
+            "score": 3.767059580294223
+          },
+          {
+            "rank": 3,
+            "document_id": "POL-CRD-002",
+            "section": "Income Assessment Standard",
+            "score": 3.679057803928348
+          }
+        ],
+        "metrics": {
+          "hit": 1,
+          "recall": 1.0,
+          "reciprocal_rank": 0.5
+        },
+        "latency_ms": 0.0372079957742244,
+        "trace": {
+          "top_k": 3,
+          "semantic_candidates": 0,
+          "keyword_candidates": 3,
+          "returned_chunks": 3,
+          "timings": {
+            "embedding_ms": 0.0,
+            "semantic_search_ms": 0.0,
+            "keyword_search_ms": 0.03704200207721442,
+            "fusion_ms": 0.0,
+            "total_ms": 0.0372079957742244
+          }
+        }
+      },
+      {
+        "case_id": "R006",
+        "category": "numeric",
+        "query": "What is the foreign currency markup?",
+        "expected_chunk_ids": [
+          "74125a2ccaf59f19"
+        ],
+        "retrieved_chunk_ids": [
+          "74125a2ccaf59f19",
+          "7b5b94dc6fe76421",
+          "01ce0f84a9acd3d4"
+        ],
+        "retrieved_sections": [
+          {
+            "rank": 1,
+            "document_id": "POL-FEE-007",
+            "section": "Fees and Charges Schedule",
+            "score": 7.056821770958187
+          },
+          {
+            "rank": 2,
+            "document_id": "POL-CON-004",
+            "section": "Vulnerable Customer Policy",
+            "score": 1.8604034423513225
+          },
+          {
+            "rank": 3,
+            "document_id": "POL-SVC-005",
+            "section": "Transaction Dispute Handling",
+            "score": 1.839497193909677
+          }
+        ],
+        "metrics": {
+          "hit": 1,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0
+        },
+        "latency_ms": 0.035959004890173674,
+        "trace": {
+          "top_k": 3,
+          "semantic_candidates": 0,
+          "keyword_candidates": 3,
+          "returned_chunks": 3,
+          "timings": {
+            "embedding_ms": 0.0,
+            "semantic_search_ms": 0.0,
+            "keyword_search_ms": 0.03574999573174864,
+            "fusion_ms": 0.0,
+            "total_ms": 0.035959004890173674
+          }
+        }
+      },
+      {
+        "case_id": "R007",
+        "category": "numeric",
+        "query": "How many domestic lounge visits does the Signature card provide?",
+        "expected_chunk_ids": [
+          "e39aa6bccecee873"
+        ],
+        "retrieved_chunk_ids": [
+          "e39aa6bccecee873",
+          "11504e80de094dd9",
+          "74125a2ccaf59f19"
+        ],
+        "retrieved_sections": [
+          {
+            "rank": 1,
+            "document_id": "POL-PRD-010",
+            "section": "Signature Card",
+            "score": 13.128462654459803
+          },
+          {
+            "rank": 2,
+            "document_id": "POL-OPS-012",
+            "section": "Agent Desktop — Working Notes",
+            "score": 4.124804219219756
+          },
+          {
+            "rank": 3,
+            "document_id": "POL-FEE-007",
+            "section": "Fees and Charges Schedule",
+            "score": 2.986532301710534
+          }
+        ],
+        "metrics": {
+          "hit": 1,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0
+        },
+        "latency_ms": 0.04904200613964349,
+        "trace": {
+          "top_k": 3,
+          "semantic_candidates": 0,
+          "keyword_candidates": 3,
+          "returned_chunks": 3,
+          "timings": {
+            "embedding_ms": 0.0,
+            "semantic_search_ms": 0.0,
+            "keyword_search_ms": 0.04883299698121846,
+            "fusion_ms": 0.0,
+            "total_ms": 0.04904200613964349
+          }
+        }
+      },
+      {
+        "case_id": "R008",
+        "category": "semantic",
+        "query": "Can I get a higher credit limit while a disputed transaction is being investigated?",
+        "expected_chunk_ids": [
+          "01ce0f84a9acd3d4",
+          "edd2b12bd7691134"
+        ],
+        "retrieved_chunk_ids": [
+          "01ce0f84a9acd3d4",
+          "2ce3c933a4fcdf45",
+          "795c40d4a6322acf"
+        ],
+        "retrieved_sections": [
+          {
+            "rank": 1,
+            "document_id": "POL-SVC-005",
+            "section": "Transaction Dispute Handling",
+            "score": 10.76368480838614
+          },
+          {
+            "rank": 2,
+            "document_id": "POL-GOV-009",
+            "section": "Adverse Action Reasons",
+            "score": 4.15952286520452
+          },
+          {
+            "rank": 3,
+            "document_id": "POL-SVC-006",
+            "section": "Service Request Routing",
+            "score": 3.8950923819779777
+          }
+        ],
+        "metrics": {
+          "hit": 1,
+          "recall": 0.5,
+          "reciprocal_rank": 1.0
+        },
+        "latency_ms": 0.06316699727904052,
+        "trace": {
+          "top_k": 3,
+          "semantic_candidates": 0,
+          "keyword_candidates": 3,
+          "returned_chunks": 3,
+          "timings": {
+            "embedding_ms": 0.0,
+            "semantic_search_ms": 0.0,
+            "keyword_search_ms": 0.06299999949987978,
+            "fusion_ms": 0.0,
+            "total_ms": 0.06316699727904052
+          }
+        }
+      },
+      {
+        "case_id": "R009",
+        "category": "multi_policy",
+        "query": "Can a vulnerable customer receive a credit limit increase?",
+        "expected_chunk_ids": [
+          "7b5b94dc6fe76421",
+          "edd2b12bd7691134"
+        ],
+        "retrieved_chunk_ids": [
+          "7b5b94dc6fe76421",
+          "edd2b12bd7691134",
+          "9773805dba0e341e"
+        ],
+        "retrieved_sections": [
+          {
+            "rank": 1,
+            "document_id": "POL-CON-004",
+            "section": "Vulnerable Customer Policy",
+            "score": 6.187539560905285
+          },
+          {
+            "rank": 2,
+            "document_id": "POL-CRD-001",
+            "section": "3. Mandatory declines",
+            "score": 5.196460918949442
+          },
+          {
+            "rank": 3,
+            "document_id": "POL-CRD-011",
+            "section": "Limit Review Cycle",
+            "score": 3.199026303203527
+          }
+        ],
+        "metrics": {
+          "hit": 1,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0
+        },
+        "latency_ms": 0.042625004425644875,
+        "trace": {
+          "top_k": 3,
+          "semantic_candidates": 0,
+          "keyword_candidates": 3,
+          "returned_chunks": 3,
+          "timings": {
+            "embedding_ms": 0.0,
+            "semantic_search_ms": 0.0,
+            "keyword_search_ms": 0.042499988921917975,
+            "fusion_ms": 0.0,
+            "total_ms": 0.042625004425644875
+          }
+        }
+      },
+      {
+        "case_id": "R010",
+        "category": "contradiction",
+        "query": "Can I request another credit limit increase three months after my last increase?",
+        "expected_chunk_ids": [
+          "edd2b12bd7691134",
+          "9773805dba0e341e"
+        ],
+        "retrieved_chunk_ids": [
+          "8546ac57bb24e199",
+          "edd2b12bd7691134",
+          "9773805dba0e341e"
+        ],
+        "retrieved_sections": [
+          {
+            "rank": 1,
+            "document_id": "POL-CRD-001",
+            "section": "1. Eligibility",
+            "score": 5.866616034206114
+          },
+          {
+            "rank": 2,
+            "document_id": "POL-CRD-001",
+            "section": "3. Mandatory declines",
+            "score": 4.988109068760793
+          },
+          {
+            "rank": 3,
+            "document_id": "POL-CRD-011",
+            "section": "Limit Review Cycle",
+            "score": 4.9003422954099864
+          }
+        ],
+        "metrics": {
+          "hit": 1,
+          "recall": 1.0,
+          "reciprocal_rank": 0.5
+        },
+        "latency_ms": 0.058124991483055055,
+        "trace": {
+          "top_k": 3,
+          "semantic_candidates": 0,
+          "keyword_candidates": 3,
+          "returned_chunks": 3,
+          "timings": {
+            "embedding_ms": 0.0,
+            "semantic_search_ms": 0.0,
+            "keyword_search_ms": 0.057958997786045074,
+            "fusion_ms": 0.0,
+            "total_ms": 0.058124991483055055
+          }
+        }
+      },
+      {
+        "case_id": "R011",
+        "category": "semantic",
+        "query": "Will my account be frozen if my identity verification is overdue?",
+        "expected_chunk_ids": [
+          "3fd972fd8acba6ab"
+        ],
+        "retrieved_chunk_ids": [
+          "3fd972fd8acba6ab",
+          "3031de17a44349ec",
+          "01ce0f84a9acd3d4"
+        ],
+        "retrieved_sections": [
+          {
+            "rank": 1,
+            "document_id": "POL-KYC-008",
+            "section": "Periodic KYC Refresh",
+            "score": 7.225921682777699
+          },
+          {
+            "rank": 2,
+            "document_id": "POL-CRD-002",
+            "section": "Income Assessment Standard",
+            "score": 2.522170113760627
+          },
+          {
+            "rank": 3,
+            "document_id": "POL-SVC-005",
+            "section": "Transaction Dispute Handling",
+            "score": 2.514347637076762
+          }
+        ],
+        "metrics": {
+          "hit": 1,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0
+        },
+        "latency_ms": 0.0493340048706159,
+        "trace": {
+          "top_k": 3,
+          "semantic_candidates": 0,
+          "keyword_candidates": 3,
+          "returned_chunks": 3,
+          "timings": {
+            "embedding_ms": 0.0,
+            "semantic_search_ms": 0.0,
+            "keyword_search_ms": 0.04916700709145516,
+            "fusion_ms": 0.0,
+            "total_ms": 0.0493340048706159
+          }
+        }
+      },
+      {
+        "case_id": "R012",
+        "category": "numeric",
+        "query": "Can I repay my personal loan early and what will it cost?",
+        "expected_chunk_ids": [
+          "7d2ce36b1c81b184"
+        ],
+        "retrieved_chunk_ids": [
+          "7d2ce36b1c81b184",
+          "2ce3c933a4fcdf45",
+          "11504e80de094dd9"
+        ],
+        "retrieved_sections": [
+          {
+            "rank": 1,
+            "document_id": "POL-PRD-010",
+            "section": "Personal Loan",
+            "score": 8.911659762846798
+          },
+          {
+            "rank": 2,
+            "document_id": "POL-GOV-009",
+            "section": "Adverse Action Reasons",
+            "score": 1.502490082901472
+          },
+          {
+            "rank": 3,
+            "document_id": "POL-OPS-012",
+            "section": "Agent Desktop — Working Notes",
+            "score": 1.4584175068461618
+          }
+        ],
+        "metrics": {
+          "hit": 1,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0
+        },
+        "latency_ms": 0.05516699457075447,
+        "trace": {
+          "top_k": 3,
+          "semantic_candidates": 0,
+          "keyword_candidates": 3,
+          "returned_chunks": 3,
+          "timings": {
+            "embedding_ms": 0.0,
+            "semantic_search_ms": 0.0,
+            "keyword_search_ms": 0.054957999964244664,
+            "fusion_ms": 0.0,
+            "total_ms": 0.05516699457075447
+          }
+        }
+      }
+    ]
+  },
+  {
+    "summary": {
+      "mode": "hybrid",
+      "top_k": 3,
+      "total_queries": 12,
+      "hit_rate": 0.9166666666666666,
+      "recall": 0.9166666666666666,
+      "mrr": 0.8194444444444445,
+      "average_latency_ms": 4.365180582681205,
+      "p95_latency_ms": 5.228775305295129
+    },
+    "cases": [
+      {
+        "case_id": "R001",
+        "category": "semantic",
+        "query": "How does the bank calculate my monthly earnings?",
+        "expected_chunk_ids": [
+          "3031de17a44349ec"
+        ],
+        "retrieved_chunk_ids": [
+          "3031de17a44349ec",
+          "9773805dba0e341e",
+          "11504e80de094dd9"
+        ],
+        "retrieved_sections": [
+          {
+            "rank": 1,
+            "document_id": "POL-CRD-002",
+            "section": "Income Assessment Standard",
+            "score": 0.03278688524590164
+          },
+          {
+            "rank": 2,
+            "document_id": "POL-CRD-011",
+            "section": "Limit Review Cycle",
+            "score": 0.03200204813108039
+          },
+          {
+            "rank": 3,
+            "document_id": "POL-OPS-012",
+            "section": "Agent Desktop — Working Notes",
+            "score": 0.030536130536130537
+          }
+        ],
+        "metrics": {
+          "hit": 1,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0
+        },
+        "latency_ms": 4.279125001630746,
+        "trace": {
+          "top_k": 3,
+          "semantic_candidates": 10,
+          "keyword_candidates": 10,
+          "returned_chunks": 3,
+          "timings": {
+            "embedding_ms": 4.1364170028828084,
+            "semantic_search_ms": 0.04479099879972637,
+            "keyword_search_ms": 0.06479199510067701,
+            "fusion_ms": 0.03199999628122896,
+            "total_ms": 4.279125001630746
+          }
+        }
+      },
+      {
+        "case_id": "R002",
+        "category": "semantic",
+        "query": "I have never borrowed money before. Can I still get a higher card limit?",
+        "expected_chunk_ids": [
+          "eb5482c9d5286d70"
+        ],
+        "retrieved_chunk_ids": [
+          "8546ac57bb24e199",
+          "9773805dba0e341e",
+          "eb5482c9d5286d70"
+        ],
+        "retrieved_sections": [
+          {
+            "rank": 1,
+            "document_id": "POL-CRD-001",
+            "section": "1. Eligibility",
+            "score": 0.032018442622950824
+          },
+          {
+            "rank": 2,
+            "document_id": "POL-CRD-011",
+            "section": "Limit Review Cycle",
+            "score": 0.030309988518943745
+          },
+          {
+            "rank": 3,
+            "document_id": "POL-CRD-003",
+            "section": "5. Treatment",
+            "score": 0.030117753623188408
+          }
+        ],
+        "metrics": {
+          "hit": 1,
+          "recall": 1.0,
+          "reciprocal_rank": 0.3333333333333333
+        },
+        "latency_ms": 4.453249988728203,
+        "trace": {
+          "top_k": 3,
+          "semantic_candidates": 10,
+          "keyword_candidates": 10,
+          "returned_chunks": 3,
+          "timings": {
+            "embedding_ms": 4.254542000126094,
+            "semantic_search_ms": 0.06604200461879373,
+            "keyword_search_ms": 0.09791699994821101,
+            "fusion_ms": 0.03354200453031808,
+            "total_ms": 4.453249988728203
+          }
+        }
+      },
+      {
+        "case_id": "R003",
+        "category": "keyword",
+        "query": "What does AA04 mean?",
+        "expected_chunk_ids": [
+          "2ce3c933a4fcdf45"
+        ],
+        "retrieved_chunk_ids": [
+          "2ce3c933a4fcdf45",
+          "ab32b9d6bfd00833",
+          "7b5b94dc6fe76421"
+        ],
+        "retrieved_sections": [
+          {
+            "rank": 1,
+            "document_id": "POL-GOV-009",
+            "section": "Adverse Action Reasons",
+            "score": 0.03278688524590164
+          },
+          {
+            "rank": 2,
+            "document_id": "POL-PRD-010",
+            "section": "Product Terms Summary",
+            "score": 0.016129032258064516
+          },
+          {
+            "rank": 3,
+            "document_id": "POL-CON-004",
+            "section": "Vulnerable Customer Policy",
+            "score": 0.015873015873015872
+          }
+        ],
+        "metrics": {
+          "hit": 1,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0
+        },
+        "latency_ms": 4.141458994126879,
+        "trace": {
+          "top_k": 3,
+          "semantic_candidates": 10,
+          "keyword_candidates": 1,
+          "returned_chunks": 3,
+          "timings": {
+            "embedding_ms": 4.043541004648432,
+            "semantic_search_ms": 0.04612500197254121,
+            "keyword_search_ms": 0.030750001315027475,
+            "fusion_ms": 0.02024999412242323,
+            "total_ms": 4.141458994126879
+          }
+        }
+      },
+      {
+        "case_id": "R004",
+        "category": "keyword",
+        "query": "CARDS_URGENT SLA",
+        "expected_chunk_ids": [
+          "795c40d4a6322acf"
+        ],
+        "retrieved_chunk_ids": [
+          "795c40d4a6322acf",
+          "11504e80de094dd9",
+          "01ce0f84a9acd3d4"
+        ],
+        "retrieved_sections": [
+          {
+            "rank": 1,
+            "document_id": "POL-SVC-006",
+            "section": "Service Request Routing",
+            "score": 0.03278688524590164
+          },
+          {
+            "rank": 2,
+            "document_id": "POL-OPS-012",
+            "section": "Agent Desktop — Working Notes",
+            "score": 0.016129032258064516
+          },
+          {
+            "rank": 3,
+            "document_id": "POL-SVC-005",
+            "section": "Transaction Dispute Handling",
+            "score": 0.015873015873015872
+          }
+        ],
+        "metrics": {
+          "hit": 1,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0
+        },
+        "latency_ms": 4.132916001253761,
+        "trace": {
+          "top_k": 3,
+          "semantic_candidates": 10,
+          "keyword_candidates": 1,
+          "returned_chunks": 3,
+          "timings": {
+            "embedding_ms": 4.017792001832277,
+            "semantic_search_ms": 0.05458400119096041,
+            "keyword_search_ms": 0.037999998312443495,
+            "fusion_ms": 0.02158299321308732,
+            "total_ms": 4.132916001253761
+          }
+        }
+      },
+      {
+        "case_id": "R005",
+        "category": "keyword",
+        "query": "POL-CRD-001 Section 3",
+        "expected_chunk_ids": [
+          "edd2b12bd7691134"
+        ],
+        "retrieved_chunk_ids": [
+          "9773805dba0e341e",
+          "3031de17a44349ec",
+          "85977bb552d19830"
+        ],
+        "retrieved_sections": [
+          {
+            "rank": 1,
+            "document_id": "POL-CRD-011",
+            "section": "Limit Review Cycle",
+            "score": 0.032018442622950824
+          },
+          {
+            "rank": 2,
+            "document_id": "POL-CRD-002",
+            "section": "Income Assessment Standard",
+            "score": 0.031746031746031744
+          },
+          {
+            "rank": 3,
+            "document_id": "POL-CRD-001",
+            "section": "Credit Limit Increase Policy",
+            "score": 0.0315136476426799
+          }
+        ],
+        "metrics": {
+          "hit": 0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0
+        },
+        "latency_ms": 3.965541996876709,
+        "trace": {
+          "top_k": 3,
+          "semantic_candidates": 10,
+          "keyword_candidates": 10,
+          "returned_chunks": 3,
+          "timings": {
+            "embedding_ms": 3.835166004137136,
+            "semantic_search_ms": 0.045791995944455266,
+            "keyword_search_ms": 0.05445799615699798,
+            "fusion_ms": 0.02937499084509909,
+            "total_ms": 3.965541996876709
+          }
+        }
+      },
+      {
+        "case_id": "R006",
+        "category": "numeric",
+        "query": "What is the foreign currency markup?",
+        "expected_chunk_ids": [
+          "74125a2ccaf59f19"
+        ],
+        "retrieved_chunk_ids": [
+          "74125a2ccaf59f19",
+          "3031de17a44349ec",
+          "11504e80de094dd9"
+        ],
+        "retrieved_sections": [
+          {
+            "rank": 1,
+            "document_id": "POL-FEE-007",
+            "section": "Fees and Charges Schedule",
+            "score": 0.03278688524590164
+          },
+          {
+            "rank": 2,
+            "document_id": "POL-CRD-002",
+            "section": "Income Assessment Standard",
+            "score": 0.03128054740957967
+          },
+          {
+            "rank": 3,
+            "document_id": "POL-OPS-012",
+            "section": "Agent Desktop — Working Notes",
+            "score": 0.030798389007344232
+          }
+        ],
+        "metrics": {
+          "hit": 1,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0
+        },
+        "latency_ms": 5.776209000032395,
+        "trace": {
+          "top_k": 3,
+          "semantic_candidates": 10,
+          "keyword_candidates": 10,
+          "returned_chunks": 3,
+          "timings": {
+            "embedding_ms": 5.64404200122226,
+            "semantic_search_ms": 0.04708299820777029,
+            "keyword_search_ms": 0.05699999746866524,
+            "fusion_ms": 0.027582995244301856,
+            "total_ms": 5.776209000032395
+          }
+        }
+      },
+      {
+        "case_id": "R007",
+        "category": "numeric",
+        "query": "How many domestic lounge visits does the Signature card provide?",
+        "expected_chunk_ids": [
+          "e39aa6bccecee873"
+        ],
+        "retrieved_chunk_ids": [
+          "e39aa6bccecee873",
+          "11504e80de094dd9",
+          "8546ac57bb24e199"
+        ],
+        "retrieved_sections": [
+          {
+            "rank": 1,
+            "document_id": "POL-PRD-010",
+            "section": "Signature Card",
+            "score": 0.03278688524590164
+          },
+          {
+            "rank": 2,
+            "document_id": "POL-OPS-012",
+            "section": "Agent Desktop — Working Notes",
+            "score": 0.03225806451612903
+          },
+          {
+            "rank": 3,
+            "document_id": "POL-CRD-001",
+            "section": "1. Eligibility",
+            "score": 0.03149801587301587
+          }
+        ],
+        "metrics": {
+          "hit": 1,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0
+        },
+        "latency_ms": 4.780875009601004,
+        "trace": {
+          "top_k": 3,
+          "semantic_candidates": 10,
+          "keyword_candidates": 10,
+          "returned_chunks": 3,
+          "timings": {
+            "embedding_ms": 4.639208011212759,
+            "semantic_search_ms": 0.04354200791567564,
+            "keyword_search_ms": 0.06775000656489283,
+            "fusion_ms": 0.029749993700534105,
+            "total_ms": 4.780875009601004
+          }
+        }
+      },
+      {
+        "case_id": "R008",
+        "category": "semantic",
+        "query": "Can I get a higher credit limit while a disputed transaction is being investigated?",
+        "expected_chunk_ids": [
+          "01ce0f84a9acd3d4",
+          "edd2b12bd7691134"
+        ],
+        "retrieved_chunk_ids": [
+          "01ce0f84a9acd3d4",
+          "9773805dba0e341e",
+          "edd2b12bd7691134"
+        ],
+        "retrieved_sections": [
+          {
+            "rank": 1,
+            "document_id": "POL-SVC-005",
+            "section": "Transaction Dispute Handling",
+            "score": 0.03278688524590164
+          },
+          {
+            "rank": 2,
+            "document_id": "POL-CRD-011",
+            "section": "Limit Review Cycle",
+            "score": 0.030776515151515152
+          },
+          {
+            "rank": 3,
+            "document_id": "POL-CRD-001",
+            "section": "3. Mandatory declines",
+            "score": 0.030621785881252923
+          }
+        ],
+        "metrics": {
+          "hit": 1,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0
+        },
+        "latency_ms": 4.7273750096792355,
+        "trace": {
+          "top_k": 3,
+          "semantic_candidates": 10,
+          "keyword_candidates": 10,
+          "returned_chunks": 3,
+          "timings": {
+            "embedding_ms": 4.584124995744787,
+            "semantic_search_ms": 0.039332997403107584,
+            "keyword_search_ms": 0.0785409938544035,
+            "fusion_ms": 0.02462499833200127,
+            "total_ms": 4.7273750096792355
+          }
+        }
+      },
+      {
+        "case_id": "R009",
+        "category": "multi_policy",
+        "query": "Can a vulnerable customer receive a credit limit increase?",
+        "expected_chunk_ids": [
+          "7b5b94dc6fe76421",
+          "edd2b12bd7691134"
+        ],
+        "retrieved_chunk_ids": [
+          "edd2b12bd7691134",
+          "7b5b94dc6fe76421",
+          "8546ac57bb24e199"
+        ],
+        "retrieved_sections": [
+          {
+            "rank": 1,
+            "document_id": "POL-CRD-001",
+            "section": "3. Mandatory declines",
+            "score": 0.03200204813108039
+          },
+          {
+            "rank": 2,
+            "document_id": "POL-CON-004",
+            "section": "Vulnerable Customer Policy",
+            "score": 0.031544957774465976
+          },
+          {
+            "rank": 3,
+            "document_id": "POL-CRD-001",
+            "section": "1. Eligibility",
+            "score": 0.031544957774465976
+          }
+        ],
+        "metrics": {
+          "hit": 1,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0
+        },
+        "latency_ms": 4.4097079953644425,
+        "trace": {
+          "top_k": 3,
+          "semantic_candidates": 10,
+          "keyword_candidates": 10,
+          "returned_chunks": 3,
+          "timings": {
+            "embedding_ms": 4.292500001611188,
+            "semantic_search_ms": 0.036666999221779406,
+            "keyword_search_ms": 0.057209006627090275,
+            "fusion_ms": 0.022666994482278824,
+            "total_ms": 4.4097079953644425
+          }
+        }
+      },
+      {
+        "case_id": "R010",
+        "category": "contradiction",
+        "query": "Can I request another credit limit increase three months after my last increase?",
+        "expected_chunk_ids": [
+          "edd2b12bd7691134",
+          "9773805dba0e341e"
+        ],
+        "retrieved_chunk_ids": [
+          "8546ac57bb24e199",
+          "edd2b12bd7691134",
+          "9773805dba0e341e"
+        ],
+        "retrieved_sections": [
+          {
+            "rank": 1,
+            "document_id": "POL-CRD-001",
+            "section": "1. Eligibility",
+            "score": 0.03278688524590164
+          },
+          {
+            "rank": 2,
+            "document_id": "POL-CRD-001",
+            "section": "3. Mandatory declines",
+            "score": 0.03225806451612903
+          },
+          {
+            "rank": 3,
+            "document_id": "POL-CRD-011",
+            "section": "Limit Review Cycle",
+            "score": 0.03125763125763126
+          }
+        ],
+        "metrics": {
+          "hit": 1,
+          "recall": 1.0,
+          "reciprocal_rank": 0.5
+        },
+        "latency_ms": 3.8693329988745973,
+        "trace": {
+          "top_k": 3,
+          "semantic_candidates": 10,
+          "keyword_candidates": 10,
+          "returned_chunks": 3,
+          "timings": {
+            "embedding_ms": 3.7351670034695417,
+            "semantic_search_ms": 0.03558400203473866,
+            "keyword_search_ms": 0.07245800225064158,
+            "fusion_ms": 0.02545899769756943,
+            "total_ms": 3.8693329988745973
+          }
+        }
+      },
+      {
+        "case_id": "R011",
+        "category": "semantic",
+        "query": "Will my account be frozen if my identity verification is overdue?",
+        "expected_chunk_ids": [
+          "3fd972fd8acba6ab"
+        ],
+        "retrieved_chunk_ids": [
+          "3fd972fd8acba6ab",
+          "01ce0f84a9acd3d4",
+          "edd2b12bd7691134"
+        ],
+        "retrieved_sections": [
+          {
+            "rank": 1,
+            "document_id": "POL-KYC-008",
+            "section": "Periodic KYC Refresh",
+            "score": 0.03278688524590164
+          },
+          {
+            "rank": 2,
+            "document_id": "POL-SVC-005",
+            "section": "Transaction Dispute Handling",
+            "score": 0.03200204813108039
+          },
+          {
+            "rank": 3,
+            "document_id": "POL-CRD-001",
+            "section": "3. Mandatory declines",
+            "score": 0.03149801587301587
+          }
+        ],
+        "metrics": {
+          "hit": 1,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0
+        },
+        "latency_ms": 3.9617500005988404,
+        "trace": {
+          "top_k": 3,
+          "semantic_candidates": 10,
+          "keyword_candidates": 10,
+          "returned_chunks": 3,
+          "timings": {
+            "embedding_ms": 3.833292008494027,
+            "semantic_search_ms": 0.03700000524986535,
+            "keyword_search_ms": 0.06641700747422874,
+            "fusion_ms": 0.02433299960102886,
+            "total_ms": 3.9617500005988404
+          }
+        }
+      },
+      {
+        "case_id": "R012",
+        "category": "numeric",
+        "query": "Can I repay my personal loan early and what will it cost?",
+        "expected_chunk_ids": [
+          "7d2ce36b1c81b184"
+        ],
+        "retrieved_chunk_ids": [
+          "7d2ce36b1c81b184",
+          "2ce3c933a4fcdf45",
+          "01ce0f84a9acd3d4"
+        ],
+        "retrieved_sections": [
+          {
+            "rank": 1,
+            "document_id": "POL-PRD-010",
+            "section": "Personal Loan",
+            "score": 0.03278688524590164
+          },
+          {
+            "rank": 2,
+            "document_id": "POL-GOV-009",
+            "section": "Adverse Action Reasons",
+            "score": 0.03128054740957967
+          },
+          {
+            "rank": 3,
+            "document_id": "POL-SVC-005",
+            "section": "Transaction Dispute Handling",
+            "score": 0.030330882352941176
+          }
+        ],
+        "metrics": {
+          "hit": 1,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0
+        },
+        "latency_ms": 3.8846249954076484,
+        "trace": {
+          "top_k": 3,
+          "semantic_candidates": 10,
+          "keyword_candidates": 10,
+          "returned_chunks": 3,
+          "timings": {
+            "embedding_ms": 3.747417009435594,
+            "semantic_search_ms": 0.03708399890456349,
+            "keyword_search_ms": 0.0711250031599775,
+            "fusion_ms": 0.028333000955171883,
+            "total_ms": 3.8846249954076484
+          }
+        }
+      }
+    ]
+  }
+]

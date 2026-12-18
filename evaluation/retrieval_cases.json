@@ -1,0 +1,101 @@
+[
+  {
+    "id": "R001",
+    "category": "semantic",
+    "query": "How does the bank calculate my monthly earnings?",
+    "relevant_chunk_ids": [
+      "3031de17a44349ec"
+    ]
+  },
+  {
+    "id": "R002",
+    "category": "semantic",
+    "query": "I have never borrowed money before. Can I still get a higher card limit?",
+    "relevant_chunk_ids": [
+      "eb5482c9d5286d70"
+    ]
+  },
+  {
+    "id": "R003",
+    "category": "keyword",
+    "query": "What does AA04 mean?",
+    "relevant_chunk_ids": [
+      "2ce3c933a4fcdf45"
+    ]
+  },
+  {
+    "id": "R004",
+    "category": "keyword",
+    "query": "CARDS_URGENT SLA",
+    "relevant_chunk_ids": [
+      "795c40d4a6322acf"
+    ]
+  },
+  {
+    "id": "R005",
+    "category": "keyword",
+    "query": "POL-CRD-001 Section 3",
+    "relevant_chunk_ids": [
+      "edd2b12bd7691134"
+    ]
+  },
+  {
+    "id": "R006",
+    "category": "numeric",
+    "query": "What is the foreign currency markup?",
+    "relevant_chunk_ids": [
+      "74125a2ccaf59f19"
+    ]
+  },
+  {
+    "id": "R007",
+    "category": "numeric",
+    "query": "How many domestic lounge visits does the Signature card provide?",
+    "relevant_chunk_ids": [
+      "e39aa6bccecee873"
+    ]
+  },
+  {
+    "id": "R008",
+    "category": "semantic",
+    "query": "Can I get a higher credit limit while a disputed transaction is being investigated?",
+    "relevant_chunk_ids": [
+      "01ce0f84a9acd3d4",
+      "edd2b12bd7691134"
+    ]
+  },
+  {
+    "id": "R009",
+    "category": "multi_policy",
+    "query": "Can a vulnerable customer receive a credit limit increase?",
+    "relevant_chunk_ids": [
+      "7b5b94dc6fe76421",
+      "edd2b12bd7691134"
+    ]
+  },
+  {
+    "id": "R010",
+    "category": "contradiction",
+    "query": "Can I request another credit limit increase three months after my last increase?",
+    "relevant_chunk_ids": [
+      "edd2b12bd7691134",
+      "9773805dba0e341e"
+    ]
+  },
+  {
+    "id": "R011",
+    "category": "semantic",
+    "query": "Will my account be frozen if my identity verification is overdue?",
+    "relevant_chunk_ids": [
+      "3fd972fd8acba6ab"
+    ]
+  },
+  {
+    "id": "R012",
+    "category": "numeric",
+    "query": "Can I repay my personal loan early and what will it cost?",
+    "relevant_chunk_ids": [
+      "7d2ce36b1c81b184"
+    ]
+  }
+]

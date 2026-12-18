@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "model_name": "BAAI/bge-small-en-v1.5",
+  "dimension": 384,
+  "index_type": "IndexFlatIP",
+  "normalized": true,
+  "total_chunks": 20,
+  "index_sha256": "289bc67ec7d2ae581ed7b544a1de42be104b8356ffd96bcb194ca6cb54f95ce9",
+  "chunks_sha256": "876bf2b5f06fe45cc47e2bb6e98fb11a8601c486e62af399b26fa517faf98e72"
+}

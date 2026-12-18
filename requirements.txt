@@ -1,0 +1,13 @@
+sentence-transformers 
+torch
+numpy
+ollama
+fastapi
+uvicorn
+faiss-cpu
+rank-bm25
+pydantic
+pandas
+numpy
+ragas
+langfuse

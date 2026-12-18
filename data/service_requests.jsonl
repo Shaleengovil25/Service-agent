@@ -1,0 +1,3 @@
+{"request_id": "SR-5667A7FA1E9F", "queue": "COMPLAINTS", "sla_hours": 120, "customer_id": "CUST-2000", "summary": "Customer complains about an annual fee being charged when it was thought to be waived.", "created_at": "2026-12-18T13:06:24.585531+00:00"}
+{"request_id": "SR-9E9170344FFC", "queue": "CREDIT_OPS", "sla_hours": 72, "customer_id": "CUST-2001", "summary": "Customer requests a higher limit on their Signature card.", "created_at": "2026-12-18T14:37:12.315418+00:00"}
+{"request_id": "SR-D7CDC2DC0255", "queue": "SELFSERVE", "sla_hours": 24, "customer_id": "CUST-2002", "summary": "Create service request for unspecified service", "created_at": "2026-12-18T14:46:18.290013+00:00"}
