@@ -109,9 +109,11 @@ token counts, and total request latency:
 python main.py --trace
 ```
 
-Enter a synthetic customer ID when prompted, then ask a question or request a
-service action. Cited policy and tool evidence is printed as a deduplicated
-reference list. Type `logout` to switch customers or `exit` to quit.
+At the customer ID prompt, enter an ID that exists in `data/accounts.json`.
+Unknown IDs are rejected and no chat session starts. Once verified, ask a
+question or request a service action. Cited policy and tool evidence is printed
+as a deduplicated reference list. Type `logout` to end the current session and
+switch customers, or `exit` to quit.
 
 ## Execution flow
 
@@ -175,6 +177,17 @@ These are results from the current local evaluation run; latency varies by
 hardware and environment. Answer quality has been evaluated manually, so no
 automated answer-evaluation score is reported.
 
+The following are averages across the four interactive requests recorded in
+`demo.txt`. This small sample is separate from the 12-query retrieval
+benchmark:
+
+| Stage | Avg latency (ms) | Avg input tokens | Avg output tokens |
+| --- | ---: | ---: | ---: |
+| Retrieval | 287.22 | n/a | n/a |
+| LLM call 1 (planning) | 16,263.92 | 1,532.75 | 319 |
+| LLM call 2 (answer) | 14,573.64 | 1,389.50 | 297 |
+| Total request | 31,135.31 | n/a | n/a |
+
 ## Key design decisions
 
 - **Hybrid retrieval:** combines semantic similarity with BM25 keyword search
@@ -219,6 +232,7 @@ automated answer-evaluation score is reported.
 ├── main.py                                        # Interactive command-line banking service agent
 ├── build_index.py                                 # Loads, chunks, embeds, and saves the policy search index
 ├── debug_retrieval.py                             # Prints semantic, keyword, and hybrid retrieval results for a sample query
+├── demo.txt                                        # Sample CLI interaction with per-request latency and token traces
 ├── prompts.yml                                    # Versioned system prompts for the planner and customer response
 ├── agent/
 │   ├── citation_validator.py                      # Validates evidence IDs and resolves citations for output
