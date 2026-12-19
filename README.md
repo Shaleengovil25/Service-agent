@@ -59,14 +59,22 @@ python build_index.py
 
 ## Run
 
-Start the standard command-line agent:
+Start the command-line agent with the defaults:
 
 ```bash
 python main.py
 ```
 
+The CLI defaults to the `qwen3:8b` Ollama model and retrieves the top 3 policy
+chunks. Override either value with command-line options:
+
+```bash
+python main.py --model qwen3:8b --top-k 3
+```
+
 Enter a synthetic customer ID when prompted, then ask a question or request a
-service action. Type `logout` to switch customers or `exit` to quit.
+service action. Cited policy and tool evidence is printed as a deduplicated
+reference list. Type `logout` to switch customers or `exit` to quit.
 
 ## Tests
 
@@ -91,10 +99,12 @@ retrieval, ingestion, tools, and model-backed flows.
 ├── main.py                                        # Interactive command-line banking service agent
 ├── build_index.py                                 # Loads, chunks, embeds, and saves the policy search index
 ├── debug_retrieval.py                             # Prints semantic, keyword, and hybrid retrieval results for a sample query
+├── prompts.yml                                    # Versioned system prompts for the planner and customer response
 ├── agent/
 │   ├── citation_validator.py                      # Validates evidence IDs and resolves citations for output
 │   ├── llm_client.py                              # Ollama HTTP client and response/error handling
 │   ├── prompt_builder.py                          # Builds grounded generation prompts and filters restricted account fields
+│   ├── prompts.py                                 # Loads and validates prompts.yml
 │   ├── rag_pipeline.py                            # Generates and validates grounded customer-facing answers
 │   ├── schemas.py                                 # Pydantic response, planning, and evidence schemas
 │   ├── service_agent.py                           # Coordinates customer sessions, retrieval, planning, tools, and responses
@@ -119,23 +129,10 @@ retrieval, ingestion, tools, and model-backed flows.
 │   ├── eval_seed.csv                              # Seeded customer-service evaluation cases and expected behavior
 │   ├── service_requests.jsonl                     # Append-only log of simulated requests created by the agent
 │   ├── tools.md                                   # Contracts for the account and service-request tools
-│   ├── indexes/
-│   │   ├── chunks.json                            # Policy chunk text and metadata corresponding to the vector index
-│   │   ├── manifest.json                          # Index model, dimensions, counts, and integrity checksums
-│   │   └── policies.faiss                         # Prebuilt FAISS policy vector index
-│   └── policy_corpus/
-│       ├── POL-CON-004_vulnerable_customers.md    # Vulnerable-customer safeguards and credit-limit restrictions
-│       ├── POL-CRD-001_credit_limit_increase.md   # Credit-limit increase eligibility and process
-│       ├── POL-CRD-002_income_assessment.md       # Income assessment standards
-│       ├── POL-CRD-003_thin_file_customers.md     # Rules for thin-file and new-to-credit customers
-│       ├── POL-CRD-011_limit_review_cycle.md      # Limit review timing guidance
-│       ├── POL-FEE-007_fees_and_charges.md        # Fees, charges, and fee-waiver information
-│       ├── POL-GOV-009_adverse_action_reasons.md  # Permitted adverse-action reason disclosures
-│       ├── POL-KYC-008_re_kyc.md                  # Periodic KYC refresh and re-KYC requirements
-│       ├── POL-OPS-012_agent_desktop_notes.md     # Informal desktop notes (not authoritative policy)
-│       ├── POL-PRD-010_product_terms_summary.md   # Product-specific terms and rates
-│       ├── POL-SVC-005_dispute_handling.md        # Transaction dispute handling procedures
-│       └── POL-SVC-006_service_request_routing.md # Service-request categories, queues, and service levels
+│   └── indexes/
+│       ├── chunks.json                            # Policy chunk text and metadata corresponding to the vector index
+│       ├── manifest.json                          # Index model, dimensions, counts, and integrity checksums
+│       └── policies.faiss                         # Prebuilt FAISS policy vector index
 ├── evaluation/
 │   ├── evaluate_answers.py                        # Empty placeholder; no answer-evaluation logic is currently implemented
 │   ├── retrieval_evaluator.py                     # Compares retrieval modes using seeded cases and ranking/latency metrics
