@@ -1,6 +1,7 @@
 """One LLM call combines intent, eligibility, and service-request routing."""
 
 import json
+import time
 from datetime import date
 
 from agent.prompts import TOOL_PLANNER_SYSTEM_PROMPT
@@ -11,9 +12,19 @@ from tools.service_tools import parse_routing_policy
 class ToolPlanner:
     def __init__(self, llm_client):
         self.llm_client = llm_client
+        self.last_trace = {
+            "latency_ms": 0.0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+        }
 
     def plan(self, query: str, account_state: dict,
              policy_evidence: list[dict], routing_policy_id: str) -> PlanningDecision:
+        self.last_trace = {
+            "latency_ms": 0.0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+        }
         evidence = [
             {
                 "evidence_id": f"E{index}",
@@ -70,9 +81,18 @@ class ToolPlanner:
         ]
 
         for attempt in range(2):
-            response = self.llm_client.chat(
-                messages=messages, response_format=schema
-            )
+            call_started = time.perf_counter()
+            try:
+                response = self.llm_client.chat(
+                    messages=messages, response_format=schema
+                )
+            finally:
+                self.last_trace["latency_ms"] += (
+                    time.perf_counter() - call_started
+                ) * 1000
+            usage = response.get("usage") or {}
+            self.last_trace["input_tokens"] += usage.get("prompt_tokens", 0)
+            self.last_trace["output_tokens"] += usage.get("completion_tokens", 0)
             try:
                 raw = json.loads(response["content"])
                 # Deterministic cleanup: the contract requires nulls here.

@@ -1,6 +1,7 @@
 """Two-call agent: hybrid retrieval -> planning -> optional tool -> answer."""
 
 import re
+import time
 
 from pydantic import ValidationError
 
@@ -14,11 +15,13 @@ ROUTING_POLICY_ID = "POL-SVC-006"
 
 
 class ServiceAgent:
-    def __init__(self, retriever, llm_client, top_k: int = 3):
+    def __init__(self, retriever, llm_client, top_k: int = 3,
+                 trace_enabled: bool = False):
         if top_k <= 0:
             raise ValueError("top_k must be positive.")
         self.retriever = retriever
         self.top_k = top_k
+        self.trace_enabled = trace_enabled
         self.customer_id = None
         self.account_state = None
         self.planner = ToolPlanner(llm_client)
@@ -61,6 +64,15 @@ class ServiceAgent:
         return {"query": query, "status": status, "answer": answer, "claims": [],
                 "refusal_reason": "", "service_requests": []}
 
+    def _finish_request(self, result: dict, trace: dict,
+                        started_at: float) -> dict:
+        if getattr(self, "trace_enabled", False):
+            trace["total_latency_ms"] = (
+                time.perf_counter() - started_at
+            ) * 1000
+            result.setdefault("trace", {})["request"] = trace
+        return result
+
     def _contains_restricted_value(self, text: str) -> bool:
         # Narrow MVP check: do not repeat the customer's exact internal score
         # or raw internal field labels. This is not exhaustive DLP.
@@ -72,8 +84,28 @@ class ServiceAgent:
         return any(field in text.lower() for field in RESTRICTED_ACCOUNT_FIELDS)
 
     def run(self, query: str) -> dict:
+        started_at = time.perf_counter()
+        request_trace = {
+            "retrieval_latency_ms": None,
+            "llm_call_1": {
+                "latency_ms": None,
+                "input_tokens": 0,
+                "output_tokens": 0,
+            },
+            "llm_call_2": {
+                "latency_ms": None,
+                "input_tokens": 0,
+                "output_tokens": 0,
+            },
+        }
         if not self.session_active:
-            return self.safe_response(query, "session_required", "Please provide a valid customer ID.")
+            return self._finish_request(
+                self.safe_response(
+                    query, "session_required", "Please provide a valid customer ID."
+                ),
+                request_trace,
+                started_at,
+            )
         if not query.strip():
             raise ValueError("Query cannot be empty.")
 
@@ -83,6 +115,9 @@ class ServiceAgent:
             retrieved = self.retriever.retrieve_with_trace(
                 query=query, top_k=self.top_k, mode="hybrid"
             )
+            request_trace["retrieval_latency_ms"] = retrieved["trace"][
+                "timings"
+            ]["total_ms"]
             print(f"\n[Retrieval] Top-{self.top_k} policy chunks:", flush=True)
             for index, chunk in enumerate(retrieved["results"], start=1):
                 print(
@@ -106,11 +141,16 @@ class ServiceAgent:
 
             # LLM 1: planning + assessment + queue selection.
             print("[LLM 1/2] Planning and policy assessment...", flush=True)
-            plan = self.planner.plan(
-                query=query, account_state=self.account_state,
-                policy_evidence=retrieval_response["results"],
-                routing_policy_id=ROUTING_POLICY_ID,
-            )
+            try:
+                plan = self.planner.plan(
+                    query=query, account_state=self.account_state,
+                    policy_evidence=retrieval_response["results"],
+                    routing_policy_id=ROUTING_POLICY_ID,
+                )
+            finally:
+                planner_trace = getattr(self.planner, "last_trace", None)
+                if isinstance(planner_trace, dict):
+                    request_trace["llm_call_1"].update(planner_trace)
             print(f"[Plan] {plan.action} | outcome: {plan.outcome}", flush=True)
 
             tool_results = [{"tool": "get_account_state", "data": self.account_state}]
@@ -148,11 +188,18 @@ class ServiceAgent:
 
             # LLM 2: generation using filtered account data and actual results.
             print("[LLM 2/2] Generating grounded answer...", flush=True)
-            result = self.rag_pipeline.run(
-                query=query, tool_results=tool_results,
-                retrieval_response=retrieval_response,
-                decision_context=decision_context,
-            )
+            try:
+                result = self.rag_pipeline.run(
+                    query=query, tool_results=tool_results,
+                    retrieval_response=retrieval_response,
+                    decision_context=decision_context,
+                )
+            finally:
+                generation_trace = getattr(
+                    self.rag_pipeline, "last_trace", None
+                )
+                if isinstance(generation_trace, dict):
+                    request_trace["llm_call_2"].update(generation_trace)
             print(f"[Answer] status: {result['status']}", flush=True)
 
             if self._contains_restricted_value(
@@ -191,7 +238,7 @@ class ServiceAgent:
                     }]
                 })
             result["service_requests"] = [created_request] if created_request else []
-            return result
+            return self._finish_request(result, request_trace, started_at)
 
         except (LLMError, ValidationError, ValueError, KeyError) as exc:
             print(f"[Error] {type(exc).__name__}", flush=True)
@@ -201,7 +248,13 @@ class ServiceAgent:
                     f"{created_request['request_id']}. I could not verify the remaining answer."
                 )
                 response["service_requests"] = [created_request]
-                return response
-            return self.safe_response(
-                query, "error", "I could not process your request reliably."
+                return self._finish_request(
+                    response, request_trace, started_at
+                )
+            return self._finish_request(
+                self.safe_response(
+                    query, "error", "I could not process your request reliably."
+                ),
+                request_trace,
+                started_at,
             )

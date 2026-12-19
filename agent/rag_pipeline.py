@@ -1,5 +1,7 @@
 """Final customer-facing generation: one LLM call, no raw response logs."""
 
+import time
+
 from pydantic import ValidationError
 
 from agent.llm_client import LLMError
@@ -15,6 +17,11 @@ class RAGPipeline:
         self.retriever = retriever
         self.llm_client = llm_client
         self.top_k = top_k
+        self.last_trace = {
+            "latency_ms": None,
+            "input_tokens": 0,
+            "output_tokens": 0,
+        }
 
     @staticmethod
     def format_answer(claims: list[dict]) -> str:
@@ -28,6 +35,11 @@ class RAGPipeline:
     def run(self, query: str, tool_results: list[dict] | None = None,
             retrieval_response: dict | None = None,
             decision_context: dict | None = None) -> dict:
+        self.last_trace = {
+            "latency_ms": None,
+            "input_tokens": 0,
+            "output_tokens": 0,
+        }
         trace = {"errors": []}
         result = {
             "query": query, "status": "error", "answer": "", "claims": [],
@@ -45,7 +57,18 @@ class RAGPipeline:
             schema["$defs"]["GroundedClaim"]["properties"]["citations"]["items"] = {
                 "type": "string", "enum": list(evidence_map)
             }
-            response = self.llm_client.chat(messages=messages, response_format=schema)
+            call_started = time.perf_counter()
+            try:
+                response = self.llm_client.chat(
+                    messages=messages, response_format=schema
+                )
+            finally:
+                self.last_trace["latency_ms"] = (
+                    time.perf_counter() - call_started
+                ) * 1000
+            usage = response.get("usage") or {}
+            self.last_trace["input_tokens"] = usage.get("prompt_tokens", 0)
+            self.last_trace["output_tokens"] = usage.get("completion_tokens", 0)
             validated = RAGResponse.model_validate_json(response["content"])
             validate_citations(validated, evidence_map)
             claims = resolve_citations(validated, evidence_map)

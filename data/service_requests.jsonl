@@ -2,3 +2,5 @@
 {"request_id": "SR-9E9170344FFC", "queue": "CREDIT_OPS", "sla_hours": 72, "customer_id": "CUST-2001", "summary": "Customer requests a higher limit on their Signature card.", "created_at": "2026-12-18T14:37:12.315418+00:00"}
 {"request_id": "SR-D7CDC2DC0255", "queue": "SELFSERVE", "sla_hours": 24, "customer_id": "CUST-2002", "summary": "Create service request for unspecified service", "created_at": "2026-12-18T14:46:18.290013+00:00"}
 {"request_id": "SR-311D881B73D14A028871AF6F0DF0859D", "queue": "DISPUTES", "sla_hours": 48, "customer_id": "CUST-2002", "summary": "Unauthorized card transaction reported at an unknown shop", "created_at": "2026-12-19T04:42:47.613219+00:00"}
+{"request_id": "SR-A9DA377C08DC4253A53373DE936C31A4", "queue": "CARDS_URGENT", "sla_hours": 4, "customer_id": "CUST-2007", "summary": "Customer lost Signature card, requesting replacement under CARDS_URGENT category.", "created_at": "2026-12-19T06:51:17.855119+00:00"}
+{"request_id": "SR-1F5C2A1DBB5341058C348756C2C62948", "queue": "SELFSERVE", "sla_hours": 24, "customer_id": "CUST-2008", "summary": "Statement request for September 2026", "created_at": "2026-12-19T06:52:38.289933+00:00"}

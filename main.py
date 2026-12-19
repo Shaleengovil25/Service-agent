@@ -36,13 +36,43 @@ def print_citations(result: dict) -> None:
             print(f"  {reference}")
 
 
+def print_trace(result: dict) -> None:
+    request_trace = result.get("trace", {}).get("request")
+    if not request_trace:
+        return
+
+    def latency(value):
+        return "n/a" if value is None else f"{value:.2f} ms"
+
+    print("\nTrace:")
+    print(f"  Retrieval latency: {latency(request_trace['retrieval_latency_ms'])}")
+    for call_number in (1, 2):
+        call = request_trace[f"llm_call_{call_number}"]
+        print(
+            f"  LLM call {call_number}: {latency(call['latency_ms'])}; "
+            f"input tokens: {call['input_tokens']}; "
+            f"output tokens: {call['output_tokens']}"
+        )
+    print(f"  Total latency: {latency(request_trace['total_latency_ms'])}")
+
+
 def main():
     parser = argparse.ArgumentParser(description="banking service agent")
     parser.add_argument("--top-k", default=3)
     parser.add_argument("--model", default="qwen3:8b")
+    parser.add_argument(
+        "--trace",
+        action="store_true",
+        help="show request retrieval and LLM latency/token traces",
+    )
     args = parser.parse_args()
 
-    agent = ServiceAgent(create_retriever(), OllamaClient(model=args.model), args.top_k)
+    agent = ServiceAgent(
+        create_retriever(),
+        OllamaClient(model=args.model),
+        args.top_k,
+        trace_enabled=args.trace,
+    )
     configure = getattr(service_tools, "configure_service_requests", None)
     if callable(configure):
         configure(agent.routing_chunks)
@@ -76,6 +106,8 @@ def main():
                 result = agent.run(query)
                 print("\n" + result["answer"])
                 print_citations(result)
+                if args.trace:
+                    print_trace(result)
             except Exception as exc:
                 print(f"[Error] {type(exc).__name__}")
                 print("Could not verify the request. Check with the bank before retrying an action.")

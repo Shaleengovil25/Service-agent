@@ -72,6 +72,13 @@ chunks. Override either value with command-line options:
 python main.py --model qwen3:8b --top-k 3
 ```
 
+Add `--trace` to print retrieval latency, each LLM call's latency and input/output
+token counts, and total request latency:
+
+```bash
+python main.py --trace
+```
+
 Enter a synthetic customer ID when prompted, then ask a question or request a
 service action. Cited policy and tool evidence is printed as a deduplicated
 reference list. Type `logout` to switch customers or `exit` to quit.
