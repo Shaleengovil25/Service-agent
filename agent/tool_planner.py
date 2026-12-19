@@ -4,6 +4,7 @@ import json
 from datetime import date
 
 from agent.schemas import PlanningDecision
+from tools.service_tools import parse_routing_policy
 
 
 PLANNER_PROMPT = """
@@ -31,9 +32,16 @@ Return exactly one structured decision, not the full customer answer.
    routing policy. Unsupported features must not be represented as
    available. Use a fallback human-review queue only when the routing
    policy permits referral, not to bypass an eligibility prohibition.
-5. Use a queue exactly as written in the routing policy. Cite the routing
-   policy and other applicable policy evidence for a proposed request.
-   Never guess a queue; use the policy's fallback when appropriate.
+5. Set category to exactly one value from allowed_categories, copied
+   character for character. Never invent or reformat a category.
+   Cite the routing policy and other applicable policy evidence for a
+   proposed request. Use fallback_category only when no category fits
+   and the routing policy permits referral.
+   Hard constraints on the output:
+   - action raise_service_request requires a non-null category and
+     summary, and outcome must be allowed or not_applicable.
+   - action final_answer requires category and summary to be null.
+   - If the outcome is denied or uncertain, use final_answer.
 6. Return a short customer-facing reason for a denial or uncertainty,
    without revealing internal scores, risk classifications, vulnerability
    flags, internal decision logic or other restricted data. Use only
@@ -69,30 +77,84 @@ class ToolPlanner:
             if row["document_id"] == routing_policy_id
         }
 
+        # Allowed categories come from the same parser the tool uses,
+        # so planner and tool can never disagree.
+        routing_chunks = [
+            chunk for chunk in policy_evidence
+            if chunk.get("metadata", {}).get("document_id") == routing_policy_id
+        ]
+        queues, fallback = parse_routing_policy(routing_chunks)
+        allowed = sorted(queues)
+
         schema = PlanningDecision.model_json_schema()
         # No further retrieval action is possible in this two-call flow.
         schema["properties"]["action"]["enum"] = ["final_answer", "raise_service_request"]
         schema["properties"]["evidence_ids"]["items"] = {
             "type": "string", "enum": sorted(ids)
         }
-        response = self.llm_client.chat(
-            messages=[
-                {"role": "system", "content": PLANNER_PROMPT},
-                {"role": "user", "content": json.dumps({
-                    "question": query,
-                    "as_of_date": date.today().isoformat(),
-                    "account_state": account_state,
-                    "routing_policy_id": routing_policy_id,
-                    "policy_evidence": evidence,
-                }, ensure_ascii=False)},
-            ],
-            response_format=schema,
-        )
-        plan = PlanningDecision.model_validate_json(response["content"])
-        if not set(plan.evidence_ids).issubset(ids):
-            raise ValueError("Planner cited unknown policy evidence.")
-        if plan.action == "raise_service_request" and not (
-            set(plan.evidence_ids) & routing_ids
-        ):
-            raise ValueError("Service request missing routing policy evidence.")
-        return plan
+        # Patch the enum into the existing category schema instead of
+        # replacing it, so pydantic's title/default/constraints survive.
+        category_schema = schema["properties"]["category"]
+        if "anyOf" in category_schema:
+            for option in category_schema["anyOf"]:
+                if option.get("type") == "string":
+                    option["enum"] = allowed
+        else:
+            category_schema["enum"] = allowed
+
+        messages = [
+            {"role": "system", "content": PLANNER_PROMPT},
+            {"role": "user", "content": json.dumps({
+                "question": query,
+                "as_of_date": date.today().isoformat(),
+                "account_state": account_state,
+                "routing_policy_id": routing_policy_id,
+                "allowed_categories": [
+                    {"category": q, "sla_hours": queues[q]} for q in allowed
+                ],
+                "fallback_category": fallback,
+                "policy_evidence": evidence,
+            }, ensure_ascii=False)},
+        ]
+
+        for attempt in range(2):
+            response = self.llm_client.chat(
+                messages=messages, response_format=schema
+            )
+            try:
+                raw = json.loads(response["content"])
+                # Deterministic cleanup: the contract requires nulls here.
+                if raw.get("action") == "final_answer":
+                    raw["category"] = None
+                    raw["summary"] = None
+                plan = PlanningDecision.model_validate_json(json.dumps(raw))
+
+                if not set(plan.evidence_ids).issubset(ids):
+                    raise ValueError("Planner cited unknown policy evidence.")
+                if plan.action == "raise_service_request":
+                    if not (set(plan.evidence_ids) & routing_ids):
+                        raise ValueError("Service request missing routing policy evidence.")
+                    # Defence in depth in case the provider ignores the enum.
+                    if plan.category not in queues:
+                        raise ValueError(
+                            f"Planner chose unknown category: {plan.category}"
+                        )
+                return plan
+            except ValueError as exc:  # also covers ValidationError, JSONDecodeError
+                if attempt == 1:
+                    raise
+                if isinstance(exc, ValidationError):
+                    problems = "; ".join(
+                        e["msg"] for e in exc.errors(include_input=False)
+                    )
+                else:
+                    problems = str(exc)
+                messages = messages + [
+                    {"role": "assistant", "content": response["content"]},
+                    {"role": "user", "content": (
+                        f"Your previous decision was rejected: {problems}. "
+                        "Return a corrected decision that follows the hard "
+                        "constraints, cites only supplied evidence IDs, and "
+                        "uses an allowed category."
+                    )},
+                ]

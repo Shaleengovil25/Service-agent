@@ -8,13 +8,6 @@ from retrieval.factory import create_retriever
 from tools import service_tools
 
 
-def positive_int(value: str) -> int:
-    number = int(value)
-    if number < 1:
-        raise argparse.ArgumentTypeError("Must be a positive integer.")
-    return number
-
-
 def print_citations(result: dict) -> None:
     """Print a deduplicated reference list for cited evidence only."""
     printed = set()
@@ -44,8 +37,8 @@ def print_citations(result: dict) -> None:
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Two-call banking service agent")
-    parser.add_argument("--top-k", type=positive_int, default=5)
+    parser = argparse.ArgumentParser(description="banking service agent")
+    parser.add_argument("--top-k", default=3)
     parser.add_argument("--model", default="qwen3:8b")
     args = parser.parse_args()
 

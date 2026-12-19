@@ -14,7 +14,7 @@ ROUTING_POLICY_ID = "POL-SVC-006"
 
 
 class ServiceAgent:
-    def __init__(self, retriever, llm_client, top_k: int = 5):
+    def __init__(self, retriever, llm_client, top_k: int = 3):
         if top_k <= 0:
             raise ValueError("top_k must be positive.")
         self.retriever = retriever
@@ -119,9 +119,11 @@ class ServiceAgent:
                 if self._contains_restricted_value(plan.summary or ""):
                     raise ValueError("Service request summary contains restricted data.")
                 print("[Tool] Creating service request...", flush=True)
+                print(f"plan: {plan}", flush=True)
                 execution = self.executor.execute_service_request(
                     customer_id=self.customer_id, plan=plan
                 )
+                print(f"[Tool] Service request execution status: {execution['status']}", flush=True)
                 if execution["status"] == "success":
                     created_request = execution["data"]
                     tool_results.append({"tool": "raise_service_request", "data": created_request})
@@ -135,7 +137,7 @@ class ServiceAgent:
 
             # Pass the disposition, not full internal planner/assessment data.
             reason = plan.customer_facing_reason
-            if self._contains_restricted_value(reason):
+            if request_status == "failed" or self._contains_restricted_value(reason):
                 reason = ""
             decision_context = {
                 "action": plan.action, "outcome": plan.outcome,
@@ -158,6 +160,14 @@ class ServiceAgent:
             ):
                 result = self.safe_response(
                     query, "error", "I could not provide a verified response."
+                )
+
+            if request_status == "failed":
+                result = self.safe_response(
+                    query, "error",
+                    "I could not submit your service request just now, so no "
+                    "request has been created. Please try again shortly or "
+                    "contact the bank directly.",
                 )
 
             # Deterministically acknowledge a successful request even if
@@ -195,7 +205,3 @@ class ServiceAgent:
             return self.safe_response(
                 query, "error", "I could not process your request reliably."
             )
-
-    # Compatibility for callers using the former simplified name.
-    def run_simplified(self, query: str) -> dict:
-        return self.run(query)
