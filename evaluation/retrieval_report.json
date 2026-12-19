@@ -7,8 +7,8 @@
       "hit_rate": 0.8333333333333334,
       "recall": 0.75,
       "mrr": 0.7361111111111112,
-      "average_latency_ms": 5.808059167369113,
-      "p95_latency_ms": 9.257442007219652
+      "average_latency_ms": 5.3207152474593995,
+      "p95_latency_ms": 10.363185897585936
     },
     "cases": [
       {
@@ -48,18 +48,18 @@
           "recall": 1.0,
           "reciprocal_rank": 1.0
         },
-        "latency_ms": 9.449667006265372,
+        "latency_ms": 10.32041700091213,
         "trace": {
           "top_k": 3,
           "semantic_candidates": 3,
           "keyword_candidates": 0,
           "returned_chunks": 3,
           "timings": {
-            "embedding_ms": 9.340790988062508,
-            "semantic_search_ms": 0.10699999984353781,
+            "embedding_ms": 10.20729100855533,
+            "semantic_search_ms": 0.11108400940429419,
             "keyword_search_ms": 0.0,
             "fusion_ms": 0.0,
-            "total_ms": 9.449667006265372
+            "total_ms": 10.32041700091213
           }
         }
       },
@@ -100,18 +100,18 @@
           "recall": 0.0,
           "reciprocal_rank": 0.0
         },
-        "latency_ms": 9.100167008000426,
+        "latency_ms": 8.708416993613355,
         "trace": {
           "top_k": 3,
           "semantic_candidates": 3,
           "keyword_candidates": 0,
           "returned_chunks": 3,
           "timings": {
-            "embedding_ms": 9.006874999613501,
-            "semantic_search_ms": 0.08120900020003319,
+            "embedding_ms": 8.617958999820985,
+            "semantic_search_ms": 0.08945800072979182,
             "keyword_search_ms": 0.0,
             "fusion_ms": 0.0,
-            "total_ms": 9.100167008000426
+            "total_ms": 8.708416993613355
           }
         }
       },
@@ -152,18 +152,18 @@
           "recall": 1.0,
           "reciprocal_rank": 1.0
         },
-        "latency_ms": 7.757542000035755,
+        "latency_ms": 10.415458993520588,
         "trace": {
           "top_k": 3,
           "semantic_candidates": 3,
           "keyword_candidates": 0,
           "returned_chunks": 3,
           "timings": {
-            "embedding_ms": 7.6752919994760305,
-            "semantic_search_ms": 0.08116599929053336,
+            "embedding_ms": 10.353082994697616,
+            "semantic_search_ms": 0.06166599632706493,
             "keyword_search_ms": 0.0,
             "fusion_ms": 0.0,
-            "total_ms": 7.757542000035755
+            "total_ms": 10.415458993520588
           }
         }
       },
@@ -204,18 +204,18 @@
           "recall": 1.0,
           "reciprocal_rank": 1.0
         },
-        "latency_ms": 7.198500010417774,
+        "latency_ms": 4.550583005766384,
         "trace": {
           "top_k": 3,
           "semantic_candidates": 3,
           "keyword_candidates": 0,
           "returned_chunks": 3,
           "timings": {
-            "embedding_ms": 7.136790998629294,
-            "semantic_search_ms": 0.060834005125798285,
+            "embedding_ms": 4.513500010943972,
+            "semantic_search_ms": 0.03658300556708127,
             "keyword_search_ms": 0.0,
             "fusion_ms": 0.0,
-            "total_ms": 7.198500010417774
+            "total_ms": 4.550583005766384
           }
         }
       },
@@ -256,18 +256,18 @@
           "recall": 0.0,
           "reciprocal_rank": 0.0
         },
-        "latency_ms": 7.410624995827675,
+        "latency_ms": 3.7229579902486876,
         "trace": {
           "top_k": 3,
           "semantic_candidates": 3,
           "keyword_candidates": 0,
           "returned_chunks": 3,
           "timings": {
-            "embedding_ms": 7.35679198987782,
-            "semantic_search_ms": 0.053041003411635756,
+            "embedding_ms": 3.6873329954687506,
+            "semantic_search_ms": 0.03487500362098217,
             "keyword_search_ms": 0.0,
             "fusion_ms": 0.0,
-            "total_ms": 7.410624995827675
+            "total_ms": 3.7229579902486876
           }
         }
       },
@@ -308,18 +308,18 @@
           "recall": 1.0,
           "reciprocal_rank": 1.0
         },
-        "latency_ms": 4.644624990760349,
+        "latency_ms": 3.7539159966399893,
         "trace": {
           "top_k": 3,
           "semantic_candidates": 3,
           "keyword_candidates": 0,
           "returned_chunks": 3,
           "timings": {
-            "embedding_ms": 4.59712500742171,
-            "semantic_search_ms": 0.046542001655325294,
+            "embedding_ms": 3.714082995429635,
+            "semantic_search_ms": 0.03908301005139947,
             "keyword_search_ms": 0.0,
             "fusion_ms": 0.0,
-            "total_ms": 4.644624990760349
+            "total_ms": 3.7539159966399893
           }
         }
       },
@@ -360,18 +360,18 @@
           "recall": 1.0,
           "reciprocal_rank": 1.0
         },
-        "latency_ms": 3.906874990207143,
+        "latency_ms": 3.8257499982137233,
         "trace": {
           "top_k": 3,
           "semantic_candidates": 3,
           "keyword_candidates": 0,
           "returned_chunks": 3,
           "timings": {
-            "embedding_ms": 3.8653749943478033,
-            "semantic_search_ms": 0.040708997403271496,
+            "embedding_ms": 3.7861250020796433,
+            "semantic_search_ms": 0.03891700180247426,
             "keyword_search_ms": 0.0,
             "fusion_ms": 0.0,
-            "total_ms": 3.906874990207143
+            "total_ms": 3.8257499982137233
           }
         }
       },
@@ -413,18 +413,18 @@
           "recall": 1.0,
           "reciprocal_rank": 1.0
         },
-        "latency_ms": 3.975333005655557,
+        "latency_ms": 3.7747499882243574,
         "trace": {
           "top_k": 3,
           "semantic_candidates": 3,
           "keyword_candidates": 0,
           "returned_chunks": 3,
           "timings": {
-            "embedding_ms": 3.9238750032382086,
-            "semantic_search_ms": 0.05075000808574259,
+            "embedding_ms": 3.742415996384807,
+            "semantic_search_ms": 0.031750008929520845,
             "keyword_search_ms": 0.0,
             "fusion_ms": 0.0,
-            "total_ms": 3.975333005655557
+            "total_ms": 3.7747499882243574
           }
         }
       },
@@ -466,18 +466,18 @@
           "recall": 0.5,
           "reciprocal_rank": 0.3333333333333333
         },
-        "latency_ms": 4.647416993975639,
+        "latency_ms": 3.693125006975606,
         "trace": {
           "top_k": 3,
           "semantic_candidates": 3,
           "keyword_candidates": 0,
           "returned_chunks": 3,
           "timings": {
-            "embedding_ms": 4.588959011016414,
-            "semantic_search_ms": 0.05758399493061006,
+            "embedding_ms": 3.663874987978488,
+            "semantic_search_ms": 0.028624999686144292,
             "keyword_search_ms": 0.0,
             "fusion_ms": 0.0,
-            "total_ms": 4.647416993975639
+            "total_ms": 3.693125006975606
           }
         }
       },
@@ -519,18 +519,18 @@
           "recall": 0.5,
           "reciprocal_rank": 0.5
         },
-        "latency_ms": 4.085334003320895,
+        "latency_ms": 3.7103749928064644,
         "trace": {
           "top_k": 3,
           "semantic_candidates": 3,
           "keyword_candidates": 0,
           "returned_chunks": 3,
           "timings": {
-            "embedding_ms": 4.030500000226311,
-            "semantic_search_ms": 0.0541660119779408,
+            "embedding_ms": 3.6782910028705373,
+            "semantic_search_ms": 0.031499992473982275,
             "keyword_search_ms": 0.0,
             "fusion_ms": 0.0,
-            "total_ms": 4.085334003320895
+            "total_ms": 3.7103749928064644
           }
         }
       },
@@ -571,18 +571,18 @@
           "recall": 1.0,
           "reciprocal_rank": 1.0
         },
-        "latency_ms": 3.872875007800758,
+        "latency_ms": 3.7434999976539984,
         "trace": {
           "top_k": 3,
           "semantic_candidates": 3,
           "keyword_candidates": 0,
           "returned_chunks": 3,
           "timings": {
-            "embedding_ms": 3.830499990726821,
-            "semantic_search_ms": 0.04170800093561411,
+            "embedding_ms": 3.7124999944353476,
+            "semantic_search_ms": 0.030499999411404133,
             "keyword_search_ms": 0.0,
             "fusion_ms": 0.0,
-            "total_ms": 3.872875007800758
+            "total_ms": 3.7434999976539984
           }
         }
       },
@@ -623,18 +623,18 @@
           "recall": 1.0,
           "reciprocal_rank": 1.0
         },
-        "latency_ms": 3.6477499961620197,
+        "latency_ms": 3.629333004937507,
         "trace": {
           "top_k": 3,
           "semantic_candidates": 3,
           "keyword_candidates": 0,
           "returned_chunks": 3,
           "timings": {
-            "embedding_ms": 3.6117080016992986,
-            "semantic_search_ms": 0.03529200330376625,
+            "embedding_ms": 3.6008750030305237,
+            "semantic_search_ms": 0.027959002181887627,
             "keyword_search_ms": 0.0,
             "fusion_ms": 0.0,
-            "total_ms": 3.6477499961620197
+            "total_ms": 3.629333004937507
           }
         }
       }
@@ -648,8 +648,8 @@
       "hit_rate": 0.9166666666666666,
       "recall": 0.875,
       "mrr": 0.8333333333333334,
-      "average_latency_ms": 0.05001049915639063,
-      "p95_latency_ms": 0.0800747024186421
+      "average_latency_ms": 0.047906331019476056,
+      "p95_latency_ms": 0.07729374920018016
     },
     "cases": [
       {
@@ -689,7 +689,7 @@
           "recall": 1.0,
           "reciprocal_rank": 1.0
         },
-        "latency_ms": 0.09116600267589092,
+        "latency_ms": 0.08850000449456275,
         "trace": {
           "top_k": 3,
           "semantic_candidates": 0,
@@ -698,9 +698,9 @@
           "timings": {
             "embedding_ms": 0.0,
             "semantic_search_ms": 0.0,
-            "keyword_search_ms": 0.09020799188874662,
+            "keyword_search_ms": 0.08766699465923011,
             "fusion_ms": 0.0,
-            "total_ms": 0.09116600267589092
+            "total_ms": 0.08850000449456275
           }
         }
       },
@@ -741,7 +741,7 @@
           "recall": 0.0,
           "reciprocal_rank": 0.0
         },
-        "latency_ms": 0.07100000220816582,
+        "latency_ms": 0.06812499486841261,
         "trace": {
           "top_k": 3,
           "semantic_candidates": 0,
@@ -750,9 +750,9 @@
           "timings": {
             "embedding_ms": 0.0,
             "semantic_search_ms": 0.0,
-            "keyword_search_ms": 0.07066599209792912,
+            "keyword_search_ms": 0.06779099931009114,
             "fusion_ms": 0.0,
-            "total_ms": 0.07100000220816582
+            "total_ms": 0.06812499486841261
           }
         }
       },
@@ -779,7 +779,7 @@
           "recall": 1.0,
           "reciprocal_rank": 1.0
         },
-        "latency_ms": 0.022957989131100476,
+        "latency_ms": 0.0219999928958714,
         "trace": {
           "top_k": 3,
           "semantic_candidates": 0,
@@ -788,9 +788,9 @@
           "timings": {
             "embedding_ms": 0.0,
             "semantic_search_ms": 0.0,
-            "keyword_search_ms": 0.022624997654929757,
+            "keyword_search_ms": 0.021791012841276824,
             "fusion_ms": 0.0,
-            "total_ms": 0.022957989131100476
+            "total_ms": 0.0219999928958714
           }
         }
       },
@@ -817,7 +817,7 @@
           "recall": 1.0,
           "reciprocal_rank": 1.0
         },
-        "latency_ms": 0.024374996428377926,
+        "latency_ms": 0.02216699067503214,
         "trace": {
           "top_k": 3,
           "semantic_candidates": 0,
@@ -826,9 +826,9 @@
           "timings": {
             "embedding_ms": 0.0,
             "semantic_search_ms": 0.0,
-            "keyword_search_ms": 0.02420799864921719,
+            "keyword_search_ms": 0.02200000744778663,
             "fusion_ms": 0.0,
-            "total_ms": 0.024374996428377926
+            "total_ms": 0.02216699067503214
           }
         }
       },
@@ -869,7 +869,7 @@
           "recall": 1.0,
           "reciprocal_rank": 0.5
         },
-        "latency_ms": 0.0372079957742244,
+        "latency_ms": 0.035250006476417184,
         "trace": {
           "top_k": 3,
           "semantic_candidates": 0,
@@ -878,9 +878,9 @@
           "timings": {
             "embedding_ms": 0.0,
             "semantic_search_ms": 0.0,
-            "keyword_search_ms": 0.03704200207721442,
+            "keyword_search_ms": 0.03508299414534122,
             "fusion_ms": 0.0,
-            "total_ms": 0.0372079957742244
+            "total_ms": 0.035250006476417184
           }
         }
       },
@@ -921,7 +921,7 @@
           "recall": 1.0,
           "reciprocal_rank": 1.0
         },
-        "latency_ms": 0.035959004890173674,
+        "latency_ms": 0.032916999771259725,
         "trace": {
           "top_k": 3,
           "semantic_candidates": 0,
@@ -930,9 +930,9 @@
           "timings": {
             "embedding_ms": 0.0,
             "semantic_search_ms": 0.0,
-            "keyword_search_ms": 0.03574999573174864,
+            "keyword_search_ms": 0.03275000199209899,
             "fusion_ms": 0.0,
-            "total_ms": 0.035959004890173674
+            "total_ms": 0.032916999771259725
           }
         }
       },
@@ -973,7 +973,7 @@
           "recall": 1.0,
           "reciprocal_rank": 1.0
         },
-        "latency_ms": 0.04904200613964349,
+        "latency_ms": 0.047165987780317664,
         "trace": {
           "top_k": 3,
           "semantic_candidates": 0,
@@ -982,9 +982,9 @@
           "timings": {
             "embedding_ms": 0.0,
             "semantic_search_ms": 0.0,
-            "keyword_search_ms": 0.04883299698121846,
+            "keyword_search_ms": 0.04691700451076031,
             "fusion_ms": 0.0,
-            "total_ms": 0.04904200613964349
+            "total_ms": 0.047165987780317664
           }
         }
       },
@@ -1026,7 +1026,7 @@
           "recall": 0.5,
           "reciprocal_rank": 1.0
         },
-        "latency_ms": 0.06316699727904052,
+        "latency_ms": 0.06008399941492826,
         "trace": {
           "top_k": 3,
           "semantic_candidates": 0,
@@ -1035,9 +1035,9 @@
           "timings": {
             "embedding_ms": 0.0,
             "semantic_search_ms": 0.0,
-            "keyword_search_ms": 0.06299999949987978,
+            "keyword_search_ms": 0.05995799438096583,
             "fusion_ms": 0.0,
-            "total_ms": 0.06316699727904052
+            "total_ms": 0.06008399941492826
           }
         }
       },
@@ -1079,7 +1079,7 @@
           "recall": 1.0,
           "reciprocal_rank": 1.0
         },
-        "latency_ms": 0.042625004425644875,
+        "latency_ms": 0.04041699867229909,
         "trace": {
           "top_k": 3,
           "semantic_candidates": 0,
@@ -1088,9 +1088,9 @@
           "timings": {
             "embedding_ms": 0.0,
             "semantic_search_ms": 0.0,
-            "keyword_search_ms": 0.042499988921917975,
+            "keyword_search_ms": 0.040292012272402644,
             "fusion_ms": 0.0,
-            "total_ms": 0.042625004425644875
+            "total_ms": 0.04041699867229909
           }
         }
       },
@@ -1132,7 +1132,7 @@
           "recall": 1.0,
           "reciprocal_rank": 0.5
         },
-        "latency_ms": 0.058124991483055055,
+        "latency_ms": 0.055958007578738034,
         "trace": {
           "top_k": 3,
           "semantic_candidates": 0,
@@ -1141,9 +1141,9 @@
           "timings": {
             "embedding_ms": 0.0,
             "semantic_search_ms": 0.0,
-            "keyword_search_ms": 0.057958997786045074,
+            "keyword_search_ms": 0.05575000250246376,
             "fusion_ms": 0.0,
-            "total_ms": 0.058124991483055055
+            "total_ms": 0.055958007578738034
           }
         }
       },
@@ -1184,7 +1184,7 @@
           "recall": 1.0,
           "reciprocal_rank": 1.0
         },
-        "latency_ms": 0.0493340048706159,
+        "latency_ms": 0.04966699634678662,
         "trace": {
           "top_k": 3,
           "semantic_candidates": 0,
@@ -1193,9 +1193,9 @@
           "timings": {
             "embedding_ms": 0.0,
             "semantic_search_ms": 0.0,
-            "keyword_search_ms": 0.04916700709145516,
+            "keyword_search_ms": 0.04949999856762588,
             "fusion_ms": 0.0,
-            "total_ms": 0.0493340048706159
+            "total_ms": 0.04966699634678662
           }
         }
       },
@@ -1236,7 +1236,7 @@
           "recall": 1.0,
           "reciprocal_rank": 1.0
         },
-        "latency_ms": 0.05516699457075447,
+        "latency_ms": 0.052624993259087205,
         "trace": {
           "top_k": 3,
           "semantic_candidates": 0,
@@ -1245,9 +1245,9 @@
           "timings": {
             "embedding_ms": 0.0,
             "semantic_search_ms": 0.0,
-            "keyword_search_ms": 0.054957999964244664,
+            "keyword_search_ms": 0.05241700273472816,
             "fusion_ms": 0.0,
-            "total_ms": 0.05516699457075447
+            "total_ms": 0.052624993259087205
           }
         }
       }
@@ -1261,8 +1261,8 @@
       "hit_rate": 0.9166666666666666,
       "recall": 0.9166666666666666,
       "mrr": 0.8194444444444445,
-      "average_latency_ms": 4.365180582681205,
-      "p95_latency_ms": 5.228775305295129
+      "average_latency_ms": 4.550096998476268,
+      "p95_latency_ms": 5.313160041987429
     },
     "cases": [
       {
@@ -1302,18 +1302,18 @@
           "recall": 1.0,
           "reciprocal_rank": 1.0
         },
-        "latency_ms": 4.279125001630746,
+        "latency_ms": 4.133291004109196,
         "trace": {
           "top_k": 3,
           "semantic_candidates": 10,
           "keyword_candidates": 10,
           "returned_chunks": 3,
           "timings": {
-            "embedding_ms": 4.1364170028828084,
-            "semantic_search_ms": 0.04479099879972637,
-            "keyword_search_ms": 0.06479199510067701,
-            "fusion_ms": 0.03199999628122896,
-            "total_ms": 4.279125001630746
+            "embedding_ms": 4.003750000265427,
+            "semantic_search_ms": 0.0422910088673234,
+            "keyword_search_ms": 0.05441599932964891,
+            "fusion_ms": 0.03187499532941729,
+            "total_ms": 4.133291004109196
           }
         }
       },
@@ -1354,18 +1354,18 @@
           "recall": 1.0,
           "reciprocal_rank": 0.3333333333333333
         },
-        "latency_ms": 4.453249988728203,
+        "latency_ms": 4.545083997072652,
         "trace": {
           "top_k": 3,
           "semantic_candidates": 10,
           "keyword_candidates": 10,
           "returned_chunks": 3,
           "timings": {
-            "embedding_ms": 4.254542000126094,
-            "semantic_search_ms": 0.06604200461879373,
-            "keyword_search_ms": 0.09791699994821101,
-            "fusion_ms": 0.03354200453031808,
-            "total_ms": 4.453249988728203
+            "embedding_ms": 4.327041999204084,
+            "semantic_search_ms": 0.08270899706985801,
+            "keyword_search_ms": 0.1001250057015568,
+            "fusion_ms": 0.034083001082763076,
+            "total_ms": 4.545083997072652
           }
         }
       },
@@ -1406,18 +1406,18 @@
           "recall": 1.0,
           "reciprocal_rank": 1.0
         },
-        "latency_ms": 4.141458994126879,
+        "latency_ms": 4.2763330129673705,
         "trace": {
           "top_k": 3,
           "semantic_candidates": 10,
           "keyword_candidates": 1,
           "returned_chunks": 3,
           "timings": {
-            "embedding_ms": 4.043541004648432,
-            "semantic_search_ms": 0.04612500197254121,
-            "keyword_search_ms": 0.030750001315027475,
-            "fusion_ms": 0.02024999412242323,
-            "total_ms": 4.141458994126879
+            "embedding_ms": 4.156124996370636,
+            "semantic_search_ms": 0.05658400186803192,
+            "keyword_search_ms": 0.04025000089313835,
+            "fusion_ms": 0.022667009034194052,
+            "total_ms": 4.2763330129673705
           }
         }
       },
@@ -1458,18 +1458,18 @@
           "recall": 1.0,
           "reciprocal_rank": 1.0
         },
-        "latency_ms": 4.132916001253761,
+        "latency_ms": 3.843999991659075,
         "trace": {
           "top_k": 3,
           "semantic_candidates": 10,
           "keyword_candidates": 1,
           "returned_chunks": 3,
           "timings": {
-            "embedding_ms": 4.017792001832277,
-            "semantic_search_ms": 0.05458400119096041,
-            "keyword_search_ms": 0.037999998312443495,
-            "fusion_ms": 0.02158299321308732,
-            "total_ms": 4.132916001253761
+            "embedding_ms": 3.7529580004047602,
+            "semantic_search_ms": 0.039291990105994046,
+            "keyword_search_ms": 0.03129200194962323,
+            "fusion_ms": 0.01979200169444084,
+            "total_ms": 3.843999991659075
           }
         }
       },
@@ -1510,18 +1510,18 @@
           "recall": 0.0,
           "reciprocal_rank": 0.0
         },
-        "latency_ms": 3.965541996876709,
+        "latency_ms": 4.691915994044393,
         "trace": {
           "top_k": 3,
           "semantic_candidates": 10,
           "keyword_candidates": 10,
           "returned_chunks": 3,
           "timings": {
-            "embedding_ms": 3.835166004137136,
-            "semantic_search_ms": 0.045791995944455266,
-            "keyword_search_ms": 0.05445799615699798,
-            "fusion_ms": 0.02937499084509909,
-            "total_ms": 3.965541996876709
+            "embedding_ms": 4.5725840027444065,
+            "semantic_search_ms": 0.03674998879432678,
+            "keyword_search_ms": 0.05316600436344743,
+            "fusion_ms": 0.02879199746530503,
+            "total_ms": 4.691915994044393
           }
         }
       },
@@ -1562,18 +1562,18 @@
           "recall": 1.0,
           "reciprocal_rank": 1.0
         },
-        "latency_ms": 5.776209000032395,
+        "latency_ms": 5.964749987469986,
         "trace": {
           "top_k": 3,
           "semantic_candidates": 10,
           "keyword_candidates": 10,
           "returned_chunks": 3,
           "timings": {
-            "embedding_ms": 5.64404200122226,
-            "semantic_search_ms": 0.04708299820777029,
-            "keyword_search_ms": 0.05699999746866524,
-            "fusion_ms": 0.027582995244301856,
-            "total_ms": 5.776209000032395
+            "embedding_ms": 5.84050000179559,
+            "semantic_search_ms": 0.043249994632788,
+            "keyword_search_ms": 0.05183300527278334,
+            "fusion_ms": 0.02837499778252095,
+            "total_ms": 5.964749987469986
           }
         }
       },
@@ -1614,18 +1614,18 @@
           "recall": 1.0,
           "reciprocal_rank": 1.0
         },
-        "latency_ms": 4.780875009601004,
+        "latency_ms": 4.780040995683521,
         "trace": {
           "top_k": 3,
           "semantic_candidates": 10,
           "keyword_candidates": 10,
           "returned_chunks": 3,
           "timings": {
-            "embedding_ms": 4.639208011212759,
-            "semantic_search_ms": 0.04354200791567564,
-            "keyword_search_ms": 0.06775000656489283,
-            "fusion_ms": 0.029749993700534105,
-            "total_ms": 4.780875009601004
+            "embedding_ms": 4.6382919972529635,
+            "semantic_search_ms": 0.0388329935958609,
+            "keyword_search_ms": 0.07233300129882991,
+            "fusion_ms": 0.029708011425100267,
+            "total_ms": 4.780040995683521
           }
         }
       },
@@ -1667,18 +1667,18 @@
           "recall": 1.0,
           "reciprocal_rank": 1.0
         },
-        "latency_ms": 4.7273750096792355,
+        "latency_ms": 4.761333009810187,
         "trace": {
           "top_k": 3,
           "semantic_candidates": 10,
           "keyword_candidates": 10,
           "returned_chunks": 3,
           "timings": {
-            "embedding_ms": 4.584124995744787,
-            "semantic_search_ms": 0.039332997403107584,
-            "keyword_search_ms": 0.0785409938544035,
-            "fusion_ms": 0.02462499833200127,
-            "total_ms": 4.7273750096792355
+            "embedding_ms": 4.616625010385178,
+            "semantic_search_ms": 0.03875000402331352,
+            "keyword_search_ms": 0.08037500083446503,
+            "fusion_ms": 0.024916997062973678,
+            "total_ms": 4.761333009810187
           }
         }
       },
@@ -1720,18 +1720,18 @@
           "recall": 1.0,
           "reciprocal_rank": 1.0
         },
-        "latency_ms": 4.4097079953644425,
+        "latency_ms": 4.673624993301928,
         "trace": {
           "top_k": 3,
           "semantic_candidates": 10,
           "keyword_candidates": 10,
           "returned_chunks": 3,
           "timings": {
-            "embedding_ms": 4.292500001611188,
-            "semantic_search_ms": 0.036666999221779406,
-            "keyword_search_ms": 0.057209006627090275,
-            "fusion_ms": 0.022666994482278824,
-            "total_ms": 4.4097079953644425
+            "embedding_ms": 4.5561670121969655,
+            "semantic_search_ms": 0.03650000144261867,
+            "keyword_search_ms": 0.0576250022277236,
+            "fusion_ms": 0.022624997654929757,
+            "total_ms": 4.673624993301928
           }
         }
       },
@@ -1773,18 +1773,18 @@
           "recall": 1.0,
           "reciprocal_rank": 0.5
         },
-        "latency_ms": 3.8693329988745973,
+        "latency_ms": 4.688832996180281,
         "trace": {
           "top_k": 3,
           "semantic_candidates": 10,
           "keyword_candidates": 10,
           "returned_chunks": 3,
           "timings": {
-            "embedding_ms": 3.7351670034695417,
-            "semantic_search_ms": 0.03558400203473866,
-            "keyword_search_ms": 0.07245800225064158,
-            "fusion_ms": 0.02545899769756943,
-            "total_ms": 3.8693329988745973
+            "embedding_ms": 4.551374993752688,
+            "semantic_search_ms": 0.03662500239443034,
+            "keyword_search_ms": 0.07412499689962715,
+            "fusion_ms": 0.026041001547127962,
+            "total_ms": 4.688832996180281
           }
         }
       },
@@ -1825,18 +1825,18 @@
           "recall": 1.0,
           "reciprocal_rank": 1.0
         },
-        "latency_ms": 3.9617500005988404,
+        "latency_ms": 4.295999999158084,
         "trace": {
           "top_k": 3,
           "semantic_candidates": 10,
           "keyword_candidates": 10,
           "returned_chunks": 3,
           "timings": {
-            "embedding_ms": 3.833292008494027,
-            "semantic_search_ms": 0.03700000524986535,
-            "keyword_search_ms": 0.06641700747422874,
-            "fusion_ms": 0.02433299960102886,
-            "total_ms": 3.9617500005988404
+            "embedding_ms": 4.1674160020193085,
+            "semantic_search_ms": 0.03924999327864498,
+            "keyword_search_ms": 0.06379099795594811,
+            "fusion_ms": 0.025000001187436283,
+            "total_ms": 4.295999999158084
           }
         }
       },
@@ -1877,18 +1877,18 @@
           "recall": 1.0,
           "reciprocal_rank": 1.0
         },
-        "latency_ms": 3.8846249954076484,
+        "latency_ms": 3.9459580002585426,
         "trace": {
           "top_k": 3,
           "semantic_candidates": 10,
           "keyword_candidates": 10,
           "returned_chunks": 3,
           "timings": {
-            "embedding_ms": 3.747417009435594,
-            "semantic_search_ms": 0.03708399890456349,
-            "keyword_search_ms": 0.0711250031599775,
-            "fusion_ms": 0.028333000955171883,
-            "total_ms": 3.8846249954076484
+            "embedding_ms": 3.8125830033095554,
+            "semantic_search_ms": 0.03483399632386863,
+            "keyword_search_ms": 0.06920800660736859,
+            "fusion_ms": 0.028834008844569325,
+            "total_ms": 3.9459580002585426
           }
         }
       }

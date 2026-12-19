@@ -1,14 +1,8 @@
-sentence-transformers 
+sentence-transformers
 torch
 numpy
-ollama
-fastapi
-uvicorn
+requests
 faiss-cpu
 rank-bm25
 pydantic
 PyYAML
-pandas
-numpy
-ragas
-langfuse
