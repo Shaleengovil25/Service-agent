@@ -271,13 +271,12 @@ benchmark:
 │       ├── manifest.json                          # Index model, dimensions, counts, and integrity checksums
 │       └── policies.faiss                         # Prebuilt FAISS policy vector index
 ├── evaluation/
-│   ├── evaluate_answers.py                        # Empty placeholder; no answer-evaluation logic is currently implemented
+│   ├── evaluate_answers.py                        # Placeholder for future automated answer evaluation
 │   ├── retrieval_evaluator.py                     # Compares retrieval modes using seeded cases and ranking/latency metrics
 │   ├── retrieval_cases.json                       # Queries and expected relevant policy chunk IDs for retrieval evaluation
 │   ├── retrieval_report.json                      # Saved retrieval comparison results
-│   ├── rag_smoke_report.json                      # Saved RAG smoke-test results
-│   ├── service_agent_smoke_report.json            # Saved service-agent smoke-test results
-│   └── service_agent_smoke_report_baseline.json   # Baseline service-agent smoke-test results for comparison
+│   ├── Output Responses.pdf                       # PDF document of evaluated answer outputs
+│   └── Output Responses.xlsx                      # Manual evaluation workbook with responses and additional test cases
 ```
 
 `get_account_state` reads the supplied synthetic account data. Successful
