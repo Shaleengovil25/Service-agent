@@ -233,6 +233,9 @@ benchmark:
 ├── build_index.py                                 # Loads, chunks, embeds, and saves the policy search index
 ├── debug_retrieval.py                             # Prints semantic, keyword, and hybrid retrieval results for a sample query
 ├── demo.txt                                        # Sample CLI interaction with per-request latency and token traces
+├── demo/
+│   ├── Banking Service Agent — Technical Assessment.pptx # Presentation describing the technical assessment
+│   └── demo.txt                                    # Sample CLI walkthrough with request traces
 ├── prompts.yml                                    # Versioned system prompts for the planner and customer response
 ├── agent/
 │   ├── citation_validator.py                      # Validates evidence IDs and resolves citations for output
